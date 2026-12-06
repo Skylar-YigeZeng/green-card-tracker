@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates</title>
-<meta name="description" content="Check any employment-based priority date, read a USCIS case file locally, or look at the Rest of World I-485 inventory.">
-<link rel="stylesheet" href="site.css?v=5">
+<meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory use that same date.">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <main>
@@ -14,30 +14,50 @@
     <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
-  <p class="kicker">Employment-based · for any chargeability area</p>
-  <h1>Dates, status, and the queue</h1>
-  <p class="lede">Choose a category, a priority date, and a country. The bulletin card matches that choice. A separate page reads a case file you paste from your own USCIS account.</p>
+  <p class="kicker">Choose once · used on every tool</p>
+  <h1>Your case</h1>
+  <p class="lede">Pick the category, priority date, and country here. The checker, the case page, and the pending inventory open with this same date.</p>
 
-  <div class="home-cards">
+  <form class="sheet" id="home-choice">
+    <div class="sheet-pad">
+      <p class="lab" style="margin:0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
+      <div class="pills" role="radiogroup" aria-label="Category">
+        <label class="pill"><input type="radio" name="category" value="eb1"><span>EB-1</span></label>
+        <label class="pill"><input type="radio" name="category" value="eb2" checked><span>EB-2</span></label>
+        <label class="pill"><input type="radio" name="category" value="eb3"><span>EB-3</span></label>
+        <label class="pill"><input type="radio" name="category" value="ew"><span>Other Workers</span></label>
+      </div>
+      <div class="datebar">
+        <label for="pd">Priority date</label>
+        <input id="pd" name="pd" type="date">
+      </div>
+      <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
+      <div class="pills" role="radiogroup" aria-label="Country of chargeability">
+        <label class="pill"><input type="radio" name="country" value="row" checked><span>Other countries</span></label>
+        <label class="pill"><input type="radio" name="country" value="china"><span>China-mainland</span></label>
+        <label class="pill"><input type="radio" name="country" value="india"><span>India</span></label>
+        <label class="pill"><input type="radio" name="country" value="mexico"><span>Mexico</span></label>
+        <label class="pill"><input type="radio" name="country" value="philippines"><span>Philippines</span></label>
+      </div>
+      <p class="note" id="choice-line">Choose a priority date. The three tools below keep it.</p>
+    </div>
+  </form>
+
+  <div class="home-cards" style="margin-top:18px">
     <article class="tool">
       <h2>Check a date</h2>
-      <p>Category, priority date, and country. The page builds Table A, Table B, and the status for that column.</p>
+      <p>Table A, Table B, and the status for the category and country you just chose.</p>
       <div class="btns"><a href="priority.html">Open the checker</a></div>
     </article>
     <article class="tool">
       <h2>Case status</h2>
-      <p>Paste the JSON from a USCIS account you are signed into. The timeline stays in this browser.</p>
+      <p>The case page keeps this priority date beside the USCIS file you paste.</p>
       <div class="btns"><a href="case.html">Read a case</a></div>
     </article>
     <article class="tool">
       <h2>Pending inventory</h2>
-      <p>Rest of the World I-485 counts: every chargeability area except mainland China, India, Mexico, and the Philippines.</p>
-      <div class="btns">
-        <a href="eb1/">EB-1</a>
-        <a href="eb2/">EB-2</a>
-        <a href="eb3/">EB-3</a>
-        <a href="ew/">Other</a>
-      </div>
+      <p>The Rest of World queue for this category, with this priority date already filled in.</p>
+      <div class="btns"><a id="inv-link" href="eb2/">Open EB-2 inventory</a></div>
     </article>
   </div>
 
@@ -46,5 +66,57 @@
     <p><a href="method.html">Data and method</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
   </footer>
 </main>
+<script>
+(function () {
+  const form = document.getElementById("home-choice");
+  const pd = document.getElementById("pd");
+  const line = document.getElementById("choice-line");
+  const inv = document.getElementById("inv-link");
+  const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
+  const places = {
+    row: "Other Countries and Regions",
+    china: "China-mainland born",
+    india: "India",
+    mexico: "Mexico",
+    philippines: "Philippines"
+  };
+  const paths = { eb1: "eb1/", eb2: "eb2/", eb3: "eb3/", ew: "ew/" };
+  function picked(name) {
+    const node = form.querySelector('[name="' + name + '"]:checked');
+    return node ? node.value : "";
+  }
+  function showDate(iso) {
+    const date = new Date(iso + "T00:00:00");
+    if (Number.isNaN(date.getTime())) return iso;
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
+    if (saved && names[saved.category]) {
+      const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
+      if (cat) cat.checked = true;
+    }
+    if (saved && places[saved.country]) {
+      const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
+      if (place) place.checked = true;
+    }
+    if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
+  } catch (err) { /* start from the defaults */ }
+  function save() {
+    const category = picked("category");
+    const country = picked("country");
+    const data = { category: category, country: country, pd: pd.value };
+    try { localStorage.setItem("opendates-priority", JSON.stringify(data)); } catch (err) { /* private mode */ }
+    inv.href = paths[category] || "eb2/";
+    inv.textContent = "Open " + (names[category] || "EB-2") + " inventory";
+    line.textContent = pd.value
+      ? names[category] + " · " + showDate(pd.value) + " · " + places[country] + ". The checker, case status, and inventory use this."
+      : "Choose a priority date. The three tools below keep it.";
+  }
+  form.addEventListener("change", save);
+  pd.addEventListener("input", save);
+  save();
+})();
+</script>
 </body>
 </html>

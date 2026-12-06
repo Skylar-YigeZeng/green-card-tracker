@@ -126,27 +126,22 @@ ul.plain b{color:var(--ink)}
   .cats a,.cats span{flex:1 1 40%}
 }
 
-body{
-  background:
-    radial-gradient(circle at 8% 0%, rgba(255,255,255,.28), transparent 26%),
-    radial-gradient(circle at 92% 8%, rgba(255,255,255,.16), transparent 22%),
-    linear-gradient(165deg, #5b9bff 0%, #2f6fe4 42%, #1e4bb8 100%);
-  min-height:100vh;
-}
+body{background:#fff;min-height:100vh}
 main{max-width:1080px}
-h1,.kicker{color:#fff}
-.lede{color:rgba(255,255,255,.9)}
+h1{color:#172033}
+.kicker{color:#6b7890}
+.lede{color:#3d4b63}
 .site{
-  background:#fff;color:#172033;border-radius:22px;margin:18px 0 22px;padding:12px 16px;
-  box-shadow:0 14px 34px rgba(18,48,120,.18);
+  background:#fff;color:#172033;border-radius:0;margin:0 0 8px;padding:12px 0 14px;
+  box-shadow:none;border-bottom:1px solid #e6ebf2;
 }
 .site .brand{color:#172033}
 .site nav{gap:6px;flex-wrap:wrap}
 .site nav a{color:#5c6d88;border-radius:999px;padding:7px 12px}
 .site nav a[aria-current=page]{color:#fff;background:#111827;box-shadow:none}
 .card,form{
-  border:0;border-radius:24px;
-  box-shadow:0 16px 36px rgba(18,48,120,.14);
+  border:1px solid #e6ebf2;border-radius:24px;
+  box-shadow:none;
 }
 .btns a,.refresh{border-radius:999px}
 .refresh{background:#111827}
@@ -154,11 +149,14 @@ h1,.kicker{color:#fff}
 .cats{background:#fff;border:0;border-radius:18px;padding:6px;box-shadow:0 10px 24px rgba(18,48,120,.12)}
 .cats a,.cats span{border-radius:12px}
 .cats span{background:#111827;color:#fff;box-shadow:none}
-.prose h2,.prose,.prose p,.prose li{color:rgba(255,255,255,.92)}
-.prose li b,.prose a,footer,footer a{color:#fff}
-footer{border-top-color:rgba(255,255,255,.28)}
+.prose h2{color:#172033}
+.prose,.prose p,.prose li{color:#3d4b63}
+.prose li b{color:#172033}
+.prose a,footer a{color:#1d4ed8}
+footer,footer a{color:#6b7890}
+footer{border-top-color:#e6ebf2}
 .desk{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(320px,1.08fr);gap:18px;align-items:start}
-.sheet{background:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(18,48,120,.16);overflow:hidden}
+.sheet{background:#fff;border:1px solid #e6ebf2;border-radius:28px;box-shadow:none;overflow:hidden}
 .sheet h2{margin:0 0 6px}
 .sheet-pad{padding:22px 22px 20px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
@@ -177,17 +175,16 @@ footer{border-top-color:rgba(255,255,255,.28)}
 .datebar label{font-size:13px;font-weight:700;color:#6b7890;white-space:nowrap}
 .datebar input[type=date]{border:0;background:transparent;min-height:42px;padding:8px 4px}
 .sheet-hero{
-  background:linear-gradient(160deg,#16356f 0%,#2563eb 55%,#7eb6ff 100%);
-  color:#fff;padding:26px 22px 48px;min-height:168px;
+  background:#f6f8fb;color:#172033;padding:26px 22px 48px;min-height:168px;
 }
-.sheet-hero .kicker{color:rgba(255,255,255,.78);margin:0}
-.sheet-hero h2{color:#fff;font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:34px;font-weight:600;line-height:1.1;margin:8px 0 6px}
-.sheet-hero p{margin:0;color:rgba(255,255,255,.9)}
-.sheet-hero .badge{background:#fff;color:#111827}
+.sheet-hero .kicker{color:#6b7890;margin:0}
+.sheet-hero h2{color:#172033;font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:34px;font-weight:600;line-height:1.1;margin:8px 0 6px}
+.sheet-hero p{margin:0;color:#3d4b63}
+.sheet-hero .badge{background:#111827;color:#fff}
 .cutoffs{
   display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-34px 16px 0;position:relative;
   background:#fff;border-radius:18px;padding:14px 16px;
-  box-shadow:0 12px 28px rgba(16,40,90,.16);
+  box-shadow:none;border:1px solid #e6ebf2;
 }
 .cutoffs span{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7890}
 .cutoffs b{display:block;margin-top:4px;font-size:18px;line-height:1.25}
@@ -196,8 +193,8 @@ footer{border-top-color:rgba(255,255,255,.28)}
 .home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .tool{
   display:flex;flex-direction:column;align-self:stretch;margin:0;min-height:100%;
-  background:#fff;color:var(--ink);border-radius:24px;padding:22px 20px 18px;
-  box-shadow:0 16px 36px rgba(18,48,120,.14);
+  background:#fff;color:var(--ink);border:1px solid #e6ebf2;border-radius:24px;padding:22px 20px 18px;
+  box-shadow:none;
   transition:transform .22s ease,box-shadow .22s ease;
 }
 .tool h2{margin:0 0 8px;font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:26px;font-weight:600;line-height:1.15;color:#172033}

@@ -275,6 +275,18 @@
     msel.innerHTML = Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '">' + monthName(i + 1) + "</option>").join("");
     ys.value = String(cat.defaultPd[0]);
     msel.value = String(cat.defaultPd[1]);
+    try {
+      const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
+      const parts = saved && String(saved.pd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (parts) {
+        const year = Number(parts[1]);
+        const month = Number(parts[2]);
+        const day = Number(parts[3]);
+        ys.value = year < 2017 ? "prior" : String(year);
+        if (month >= 1 && month <= 12) msel.value = String(month);
+        if (day >= 1 && day <= 31) $("d").value = String(day);
+      }
+    } catch (err) { /* keep the category default */ }
     $("asof1").textContent = engine.longDate(latest.asof);
     $("vb1").textContent = root.ROW.bulletin.label;
     $("fad1").textContent = engine.bulletinText(cat.fad);
