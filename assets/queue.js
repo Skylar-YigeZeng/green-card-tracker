@@ -297,7 +297,7 @@
       lede.textContent = "Enter your priority date. The count is pending I-485s on the USCIS " + place + " sheet for " + cat.name + ".";
       if (lastYear < 2026) lede.textContent += " This sheet publishes that category through " + lastYear + ".";
     }
-    document.title = place + " " + cat.name + " · I-485 queue";
+    document.title = place + " · " + cat.name + " pending inventory · Open Dates";
     const who = $("who-line");
     if (who) who.innerHTML = "<b>One sheet at a time.</b> USCIS publishes Rest of the World, China, India, Mexico, and the Philippines separately. This count is the " + place + " sheet. Chargeability follows country of birth.";
     const source = $("source-line");
