@@ -1,6 +1,6 @@
 :root{
   color-scheme: light;
-  --bg:#e7eef6; --panel:#ffffff; --ink:#172033; --ink2:#3d4b63; --ink3:#6b7890;
+  --bg:#ffffff; --panel:#ffffff; --ink:#172033; --ink2:#3d4b63; --ink3:#6b7890;
   --line:#d5deea; --accent:#1f3f8a; --gold:#c9892d;
   --bar:#c5d0e2; --bar-on:#1f3f8a; --ok:#0f6b45; --okbg:#e5f6ee;
   --warnbg:#fff4df; --warn:#8a5a10; --waitbg:#e7eefc; --wait:#1f3f8a;
@@ -126,7 +126,7 @@ ul.plain b{color:var(--ink)}
   .cats a,.cats span{flex:1 1 40%}
 }
 
-body{background:#fff;min-height:100vh}
+html,body{background:#fff;min-height:100vh}
 main{max-width:1080px}
 h1{color:#172033}
 .kicker{color:#6b7890}
@@ -156,6 +156,7 @@ h1{color:#172033}
 footer,footer a{color:#6b7890}
 footer{border-top-color:#e6ebf2}
 .desk{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(320px,1.08fr);gap:18px;align-items:start}
+.desk>.sheet,.desk>section{margin-top:0}
 .sheet{background:#fff;border:1px solid #e6ebf2;border-radius:28px;box-shadow:none;overflow:hidden}
 .sheet h2{margin:0 0 6px}
 .sheet-pad{padding:22px 22px 20px}
