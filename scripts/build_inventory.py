@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build assets/inventory.js from the USCIS employment-based I-485 workbooks.
 
-Rest of the World in these workbooks is every chargeability area except
-mainland China, India, Mexico, and the Philippines. Available and Awaiting
-Availability are added. A cell USCIS suppressed as "D" (1–9) stays unknown
-when the other status is 0 or also suppressed. If the other status is a
-published count, that count is kept: the hidden piece is at most 9.
+Each chargeability area is its own sheet: Rest of the World, China, India,
+Mexico, and the Philippines. India splits EB-2/EB-3 (2006–2015) from the
+other categories (2017–2026). Available and Awaiting Availability are added.
+A cell USCIS suppressed as "D" (1–9) stays unknown when the other status is
+0 or also suppressed. If the other status is a published count, that count
+is kept: the hidden piece is at most 9.
 """
 
 from __future__ import annotations
@@ -34,6 +35,52 @@ CATS = {
     "eb3": "(EB3)",
     "ew": "Other Worker",
 }
+CAT_META = {
+    "eb1": ("EB-1", "eb1", "Extraordinary ability, outstanding researchers, and multinational managers."),
+    "eb2": ("EB-2", "eb2", "Advanced degrees and exceptional ability, including NIW."),
+    "eb3": ("EB-3", "eb3", "Skilled workers and professionals. Other Workers is a separate line."),
+    "ew": ("EB-3 Other Workers", "ew", "The unskilled-worker subcategory. It has its own cutoff, separate from EB-3."),
+}
+# December 2026 Table A, then Table B. None means Current.
+CUTOFFS = {
+    "row": {
+        "eb1": (None, None),
+        "eb2": ([2025, 4, 1], [2026, 3, 15]),
+        "eb3": ([2024, 6, 15], [2024, 8, 1]),
+        "ew": ([2022, 6, 1], [2022, 7, 1]),
+    },
+    "china": {
+        "eb1": ([2023, 8, 1], [2024, 7, 1]),
+        "eb2": ([2021, 10, 1], [2023, 1, 1]),
+        "eb3": ([2022, 1, 22], [2024, 4, 1]),
+        "ew": ([2019, 10, 1], [2020, 10, 1]),
+    },
+    "india": {
+        "eb1": ([2023, 2, 1], [2024, 7, 1]),
+        "eb2": ([2013, 11, 1], [2015, 1, 15]),
+        "eb3": ([2014, 1, 22], [2015, 1, 15]),
+        "ew": ([2014, 1, 22], [2015, 1, 15]),
+    },
+    "mexico": {
+        "eb1": (None, None),
+        "eb2": ([2025, 4, 1], [2026, 3, 15]),
+        "eb3": ([2024, 6, 15], [2024, 8, 1]),
+        "ew": ([2022, 6, 1], [2022, 7, 1]),
+    },
+    "philippines": {
+        "eb1": (None, None),
+        "eb2": ([2025, 4, 1], [2026, 3, 15]),
+        "eb3": ([2023, 8, 15], [2024, 1, 1]),
+        "ew": ([2022, 1, 1], [2022, 6, 1]),
+    },
+}
+AREAS = [
+    ("row", "Rest of the World", ["Rest of the World"]),
+    ("china", "China-mainland born", ["China"]),
+    ("india", "India", ["India (EB1 EW3 EB4 CRW EB5)", "India (EB2 EB3)"]),
+    ("mexico", "Mexico", ["Mexico"]),
+    ("philippines", "Philippines", ["Philippines"]),
+]
 
 
 def load_sheet(path: Path, sheet_name: str):
@@ -125,7 +172,7 @@ def extract(grid, token: str, years: list):
     data = {y: [0] * 12 for y in years}
     r = 5
     hits = 0
-    while r < 500:
+    while r < 800:
         cat = grid.get((r, 2))
         month = grid.get((r, 4))
         if cat and token in str(cat) and month in MONTHS:
@@ -134,8 +181,8 @@ def extract(grid, token: str, years: list):
             for i, y in enumerate(years):
                 data[y][mi] = merge(data[y][mi], cellval(grid.get((r, 5 + i))))
         r += 1
-    if hits < 12:
-        raise SystemExit(f"{token} matched only {hits} rows")
+    if hits == 0:
+        return None
     return data
 
 
@@ -156,71 +203,114 @@ def asof_iso(grid) -> str:
     return f"{m.group(3)}-{month:02d}-{int(m.group(2)):02d}", f"{m.group(1)[:3]} {int(m.group(2))}"
 
 
-def main() -> None:
-    snaps = []
-    for name in FILES:
-        grid = load_sheet(SRC / name, "Rest of the World")
+def js_date(value) -> str:
+    if value is None:
+        return "null"
+    return "[" + ",".join(str(n) for n in value) + "]"
+
+
+def chart_window(fad, dff, years: list):
+    nums = [y for y in years if y != "prior"]
+    first, last = min(nums), max(nums)
+    if fad is None:
+        start = max(first, last - 2)
+        end_m = 10 if last == 2026 else 12
+        return [start, 1], [last, end_m]
+    end_y = fad[0]
+    if dff:
+        end_y = max(end_y, dff[0])
+    start = max(first, fad[0] - 1)
+    end = min(last, end_y + 1)
+    if end < start:
+        end = start
+    end_m = 10 if end == 2026 else 12
+    return [start, 1], [end, end_m]
+
+
+def load_area(path: Path, sheet_names: list):
+    cats = {key: {} for key in CATS}
+    iso = short = None
+    for sheet in sheet_names:
+        grid = load_sheet(path, sheet)
         iso, short = asof_iso(grid)
         years = years_from(grid)
-        cats = {key: extract(grid, token, years) for key, token in CATS.items()}
-        snaps.append({"asof": iso, "short": short, "years": years, "cats": cats, "file": name})
+        for key, token in CATS.items():
+            data = extract(grid, token, years)
+            if data:
+                cats[key].update(data)
+    for key, data in cats.items():
+        if not data:
+            raise SystemExit(f"{path.name} {sheet_names} missing {key}")
+    return {"asof": iso, "short": short, "cats": cats, "file": path.name}
 
-    year_set = []
-    for s in snaps:
-        for y in s["years"]:
-            if y not in year_set:
-                year_set.append(y)
+
+def main() -> None:
+    built = []
+    for area_id, label, sheets in AREAS:
+        snaps = [load_area(SRC / name, sheets) for name in FILES]
+        built.append((area_id, label, sheets, snaps))
+
     lines = [
         "/* Generated by scripts/build_inventory.py. Do not edit by hand. */",
-        "const ROW = {",
-        '  chargeability: "Rest of the World",',
-        '  excludes: ["mainland China", "India", "Mexico", "the Philippines"],',
-        '  bulletin: {',
-        '    label: "December 2026",',
-        '    url: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",',
-        '    filingChart: "Dates for Filing"',
-        "  },",
-        "  categories: {",
-        '    eb1: { id: "eb1", name: "EB-1", slug: "eb1",',
-        '      lede: "Extraordinary ability, outstanding researchers, and multinational managers.",',
-        "      fad: null, dff: null, defaultPd: [2025, 6],",
-        "      chartFrom: [2024, 1], chartTo: [2026, 10], completeThrough: [2026, 10] },",
-        '    eb2: { id: "eb2", name: "EB-2", slug: "eb2",',
-        '      lede: "Advanced degrees and exceptional ability, including NIW.",',
-        "      fad: [2025, 4, 1], dff: [2026, 3, 15], defaultPd: [2025, 8],",
-        "      chartFrom: [2024, 1], chartTo: [2026, 9], completeThrough: [2026, 10] },",
-        '    eb3: { id: "eb3", name: "EB-3", slug: "eb3",',
-        '      lede: "Skilled workers and professionals. Other Workers is a separate line.",',
-        "      fad: [2024, 6, 15], dff: [2024, 8, 1], defaultPd: [2024, 7],",
-        "      chartFrom: [2023, 1], chartTo: [2025, 12], completeThrough: [2026, 10] },",
-        '    ew: { id: "ew", name: "EB-3 Other Workers", slug: "ew",',
-        '      lede: "The unskilled-worker subcategory. It has its own cutoff, separate from EB-3.",',
-        "      fad: [2022, 6, 1], dff: [2022, 7, 1], defaultPd: [2022, 6],",
-        "      chartFrom: [2021, 1], chartTo: [2022, 12], completeThrough: [2026, 10] }",
-        "  },",
-        "  snaps: [",
+        "const INVENTORY = {",
     ]
-    for s in snaps:
-        lines.append("    {")
-        lines.append(f'      asof: "{s["asof"]}", short: "{s["short"]}", file: "{s["file"]}",')
-        lines.append("      d: {")
-        for key in CATS:
-            lines.append(f"        {key}: {{")
-            for y in year_set:
-                row = s["cats"][key].get(y, [0] * 12)
-                field = "prior" if y == "prior" else f"y{y}"
-                lines.append(f"          {field}: {js_row(row)},")
-            lines.append("        },")
-        lines.append("      }")
+    for area_id, label, sheets, snaps in built:
+        lines.append(f"  {area_id}: {{")
+        lines.append(f'    id: "{area_id}",')
+        lines.append(f'    chargeability: {label!r},')
+        lines.append("    bulletin: {")
+        lines.append('      label: "December 2026",')
+        lines.append('      url: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",')
+        lines.append('      filingChart: "Dates for Filing"')
         lines.append("    },")
-    lines.append("  ]")
+        lines.append("    categories: {")
+        for key in CATS:
+            name, slug, lede = CAT_META[key]
+            years = []
+            for snap in snaps:
+                for y in snap["cats"][key]:
+                    if y not in years:
+                        years.append(y)
+            fad, dff = CUTOFFS[area_id][key]
+            chart_from, chart_to = chart_window(fad, dff, years)
+            nums = [y for y in years if y != "prior"]
+            last = max(nums)
+            complete = [2026, 10] if 2026 in nums else [last, 12]
+            default = [fad[0], fad[1]] if fad else [max(nums[0], last - 1), 6]
+            lines.append(f'      {key}: {{ id: "{key}", name: "{name}", slug: "{slug}",')
+            lines.append(f"        lede: {lede!r},")
+            lines.append(f"        fad: {js_date(fad)}, dff: {js_date(dff)}, defaultPd: {js_date(default)},")
+            lines.append(f"        chartFrom: {js_date(chart_from)}, chartTo: {js_date(chart_to)}, completeThrough: {js_date(complete)} }},")
+        lines.append("    },")
+        lines.append("    snaps: [")
+        for snap in snaps:
+            lines.append("      {")
+            lines.append(f'        asof: "{snap["asof"]}", short: "{snap["short"]}", file: "{snap["file"]}",')
+            lines.append("        d: {")
+            for key in CATS:
+                year_set = []
+                for item in snaps:
+                    for y in item["cats"][key]:
+                        if y not in year_set:
+                            year_set.append(y)
+                lines.append(f"          {key}: {{")
+                for y in year_set:
+                    row = snap["cats"][key].get(y, [0] * 12)
+                    field = "prior" if y == "prior" else f"y{y}"
+                    lines.append(f"            {field}: {js_row(row)},")
+                lines.append("          },")
+            lines.append("        }")
+            lines.append("      },")
+        lines.append("    ]")
+        lines.append("  },")
     lines.append("};")
-    lines.append("if (typeof window !== 'undefined') window.ROW = ROW;")
-    lines.append("if (typeof module !== 'undefined') module.exports = ROW;")
+    lines.append("if (typeof window !== 'undefined') { window.INVENTORY = INVENTORY; window.ROW = INVENTORY.row; }")
+    lines.append("if (typeof module !== 'undefined') module.exports = INVENTORY;")
     OUT.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT}")
-    for s in snaps:
-        print(s["asof"], s["file"])
+    for area_id, label, sheets, snaps in built:
+        last = snaps[-1]
+        print(area_id, last["asof"], {k: sorted(v)[:3] for k, v in ((kk, [y for y in d if y != "prior"]) for kk, d in last["cats"].items())})
 
 
 if __name__ == "__main__":

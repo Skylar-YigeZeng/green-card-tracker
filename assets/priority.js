@@ -331,9 +331,6 @@
       status.className = "badge " + result.state;
       status.textContent = result.label;
       why.textContent = result.why;
-      if (place !== "row") {
-        why.textContent += " The inventory tabs count Rest of the World only. This cutoff is the bulletin column for " + COUNTRY[place] + ".";
-      }
       if (heroTitle) heroTitle.textContent = CAT[cat] || "Category";
       if (heroPlace) heroPlace.textContent = COUNTRY[place] || "";
       if (chosenDate) chosenDate.textContent = pd.value ? "Priority date " + formatDate(pd.value) : "Enter a priority date to see whether it is before these cutoffs.";

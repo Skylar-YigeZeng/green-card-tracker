@@ -14,14 +14,22 @@
     <nav aria-label="Site"><a href="../">Tools</a><a href="../priority.html">Check a date</a><a href="../case.html">Case status</a><a href="../method.html">Data and method</a><a href="../about.html">About</a></nav>
   </header>
   <nav class="cats" aria-label="Category"><a href="../eb1/">EB-1</a><a href="../eb2/">EB-2</a><a href="../eb3/">EB-3</a><span aria-current="page">Other</span></nav>
-  <p class="kicker">Rest of the World · EB-3 Other Workers · I-485</p>
+  <p class="kicker" id="kicker">Rest of the World · EB-3 Other Workers · I-485</p>
   <h1>Other Workers pending filings</h1>
   <div class="rule"></div>
   <p class="lede">Enter your priority date. The count is pending I-485s in the USCIS Rest of the World inventory: every chargeability area except mainland China, India, Mexico, and the Philippines.</p>
 
   <form id="f" onsubmit="return false">
     <fieldset>
-      <legend>Your priority date</legend>
+            <legend>Your priority date</legend>
+      <p class="lab" style="margin:0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Chargeability</p>
+      <div class="pills" role="radiogroup" aria-label="Chargeability">
+        <label class="pill"><input type="radio" name="area" value="row" checked><span>Other countries</span></label>
+        <label class="pill"><input type="radio" name="area" value="china"><span>China-mainland</span></label>
+        <label class="pill"><input type="radio" name="area" value="india"><span>India</span></label>
+        <label class="pill"><input type="radio" name="area" value="mexico"><span>Mexico</span></label>
+        <label class="pill"><input type="radio" name="area" value="philippines"><span>Philippines</span></label>
+      </div>
       <div class="row">
         <div class="field"><label for="y">Year</label><select id="y"></select></div>
         <div class="field"><label for="m">Month</label><select id="m"></select></div>
@@ -35,7 +43,7 @@
 
   <section>
     <h2>Pending filings by priority-date month</h2>
-    <p class="note" style="margin-top:0">Rest of World Other Workers, report of <span id="asof1"></span>. Select a bar to read the count.</p>
+    <p class="note" id="chart-note" style="margin-top:0">Report of <span id="asof1"></span>. Select a bar to read the count.</p>
     <div class="chartwrap">
       <div class="chart" id="chart" role="group" aria-label="Pending I-485s by priority-date month"></div>
       <div class="xlab" id="xlab" aria-hidden="true"></div>
@@ -50,13 +58,13 @@
   <section>
     <h2>How the number is built</h2>
     <ul class="plain">
-      <li><b>This sheet is not “everyone except China.”</b> USCIS publishes Rest of the World separately from mainland China, India, Mexico, and the Philippines. If you were born in one of those four, use that country’s inventory, even when the visa bulletin date matches.</li>
-      <li><b>Source.</b> USCIS <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">Pending Applications for Employment-Based Preference Categories</a>, Rest of the World sheet, EB-3 Other Workers. Available and Awaiting Availability are added.</li>
+      <li id="who-line"><b>This sheet is not “everyone except China.”</b> USCIS publishes Rest of the World separately from mainland China, India, Mexico, and the Philippines. If you were born in one of those four, use that country’s inventory, even when the visa bulletin date matches.</li>
+      <li id="source-line"><b>Source.</b> USCIS <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">Pending Applications for Employment-Based Preference Categories</a>, Rest of the World sheet, EB-3 Other Workers. Available and Awaiting Availability are added.</li>
       <li><b>Only I-485s already filed.</b> An earlier priority date that has not been filed, and a case waiting at a consulate, are not in the table. Each family member who filed an I-485 is a separate count.</li>
       <li>USCIS hides cells under 10 and marks them D. Each hidden cell is estimated as 5, with a range of 1–9. <span id="dnote"></span></li>
       <li>“Ahead of you” is every pending I-485 with an earlier priority date. Inside your month the count is split by the day. A blank day uses the 15th.</li>
-      <li><b>Priority dates after October 2026</b> are only partly in the November 9 report, so a count there is a floor.</li>
-      <li>The cutoff is the State Department <span id="vb1"></span> Visa Bulletin for All Chargeability Areas Except Those Listed. Final action date: <span id="fad1"></span>. Dates for filing: <span id="dff1"></span>. Which chart USCIS is using this month is a separate announcement.</li>
+      <li id="floor-note"><b>Priority dates after October 2026</b> are only partly in the November 9 report, so a count there is a floor.</li>
+      <li id="cutoff-line">The cutoff is the State Department <span id="vb1"></span> Visa Bulletin for All Chargeability Areas Except Those Listed. Final action date: <span id="fad1"></span>. Dates for filing: <span id="dff1"></span>. Which chart USCIS is using this month is a separate announcement.</li>
     </ul>
   </section>
 
