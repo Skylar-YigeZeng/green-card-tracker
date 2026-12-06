@@ -170,7 +170,6 @@
       } catch (err) { /* no saved choice */ }
     }
     const input = document.getElementById("case-json");
-    const file = document.getElementById("case-file");
     const receipt = document.getElementById("receipt");
     if (!input) return;
     document.getElementById("analyze").addEventListener("click", function () {
@@ -180,13 +179,6 @@
       } catch (err) {
         showError(err && err.message ? err.message : "That file could not be read.");
       }
-    });
-    file.addEventListener("change", function () {
-      const chosen = file.files && file.files[0];
-      if (!chosen) return;
-      const reader = new FileReader();
-      reader.onload = function () { input.value = String(reader.result || ""); };
-      reader.readAsText(chosen);
     });
     document.getElementById("open-api").addEventListener("click", function () {
       const number = receipt.value.trim().toUpperCase();
