@@ -47,12 +47,12 @@
     <article class="tool">
       <h2>Check a date</h2>
       <p>Table A, Table B, and the status for the category, date, and country you chose above.</p>
-      <div class="btns"><a href="priority.html">Open the checker</a></div>
+      <div class="btns"><a id="check-link" href="priority.html">Open the checker</a></div>
     </article>
     <article class="tool">
       <h2>Case status</h2>
       <p>Paste a case from myUSCIS. This page keeps the priority date you chose above beside it.</p>
-      <div class="btns"><a href="case.html">Read a case</a></div>
+      <div class="btns"><a id="case-link" href="case.html">Read a case</a></div>
     </article>
     <article class="tool">
       <h2>Pending inventory</h2>
@@ -72,6 +72,8 @@
   const pd = document.getElementById("pd");
   const line = document.getElementById("choice-line");
   const inv = document.getElementById("inv-link");
+  const checkLink = document.getElementById("check-link");
+  const caseLink = document.getElementById("case-link");
   const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
   const places = {
     row: "Other Countries and Regions",
@@ -108,8 +110,15 @@
     try {
       localStorage.setItem("opendates-priority", JSON.stringify({ category: category, country: country, pd: pd.value }));
     } catch (err) { /* private mode */ }
+    const params = new URLSearchParams();
+    if (category) params.set("category", category);
+    if (country) params.set("country", country);
+    if (pd.value) params.set("pd", pd.value);
+    const query = params.toString() ? "?" + params.toString() : "";
+    checkLink.href = "priority.html" + query;
+    caseLink.href = "case.html" + query;
     if (paths[category]) {
-      inv.href = paths[category];
+      inv.href = paths[category] + query;
       inv.textContent = "Open " + names[category] + " inventory";
     } else {
       inv.href = "#home-choice";

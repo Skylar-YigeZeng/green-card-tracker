@@ -8,9 +8,11 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   root.OpenDates = api;
   if (typeof document !== "undefined") {
-    document.addEventListener("DOMContentLoaded", function () {
+    const start = function () {
       if (document.getElementById("case")) api.mount();
-    });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
   }
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const CHARTS = "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin";
@@ -278,6 +280,17 @@
     return next;
   }
 
+  function readChoice() {
+    const q = new URLSearchParams(location.search);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { saved = {}; }
+    return {
+      category: q.get("category") || saved.category || "",
+      country: q.get("country") || saved.country || "",
+      pd: q.get("pd") || saved.pd || ""
+    };
+  }
+
   function chosen(form, name) {
     const node = form.querySelector('[name="' + name + '"]:checked');
     return node ? node.value : "";
@@ -299,27 +312,30 @@
     const chosenDate = document.getElementById("chosen-date");
     let state = seed();
 
-    try {
-      const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-      if (saved && CAT[saved.category]) {
-        const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
-        if (cat) cat.checked = true;
-      }
-      if (saved && COUNTRY[saved.country]) {
-        const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
-        if (place) place.checked = true;
-      }
-      if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
-    } catch (err) { /* start empty */ }
+    const saved = readChoice();
+    if (CAT[saved.category]) {
+      const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
+      if (cat) cat.checked = true;
+    }
+    if (COUNTRY[saved.country]) {
+      const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
+      if (place) place.checked = true;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
 
     function save() {
-      try {
-        localStorage.setItem("opendates-priority", JSON.stringify({
-          category: chosen(form, "category"),
-          country: chosen(form, "country"),
-          pd: pd.value
-        }));
-      } catch (err) { /* private mode */ }
+      const data = {
+        category: chosen(form, "category"),
+        country: chosen(form, "country"),
+        pd: pd.value
+      };
+      try { localStorage.setItem("opendates-priority", JSON.stringify(data)); } catch (err) { /* private mode */ }
+      const params = new URLSearchParams();
+      if (data.category) params.set("category", data.category);
+      if (data.country) params.set("country", data.country);
+      if (data.pd) params.set("pd", data.pd);
+      const next = location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash;
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
     }
 
     function draw() {
@@ -351,6 +367,7 @@
 
     form.addEventListener("change", function () { save(); draw(); });
     pd.addEventListener("input", function () { save(); draw(); });
+    save();
     button.addEventListener("click", async function () {
       button.disabled = true;
       note.textContent = "Refreshing the Visa Bulletin from the USCIS filing-charts page…";

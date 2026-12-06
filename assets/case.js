@@ -155,11 +155,17 @@
     bar.textContent = message || "";
   }
 
-  if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", function () {
+  if (typeof document !== "undefined") {
+    const start = function () {
     const chosen = document.getElementById("using-choice");
     if (chosen) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { saved = {}; }
+      const q = new URLSearchParams(location.search);
+      if (q.get("category")) saved.category = q.get("category");
+      if (q.get("country")) saved.country = q.get("country");
+      if (q.get("pd")) saved.pd = q.get("pd");
       try {
-        const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
         const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
         const places = { row: "Other Countries and Regions", china: "China-mainland born", india: "India", mexico: "Mexico", philippines: "Philippines" };
         if (saved && (saved.pd || names[saved.category] || places[saved.country])) {
@@ -194,7 +200,10 @@
       showError("");
       window.open("https://my.uscis.gov/account/case-service/api/cases/" + number, "_blank", "noopener");
     });
-  });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  }
 
   if (typeof module === "object" && module.exports) module.exports = { analyze: analyze };
 })();

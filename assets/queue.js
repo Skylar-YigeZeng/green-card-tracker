@@ -401,8 +401,12 @@
     $("y").value = "";
     $("d").value = "";
     document.querySelectorAll('input[name="area"]').forEach(function (node) { node.checked = false; });
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "null"); } catch (err) { saved = null; }
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { saved = {}; }
+    const q = new URLSearchParams(location.search);
+    if (q.get("country")) saved.country = q.get("country");
+    if (q.get("pd")) saved.pd = q.get("pd");
+    if (q.get("category")) saved.category = q.get("category");
     if (saved && root.INVENTORY[saved.country]) {
       const radio = document.querySelector('input[name="area"][value="' + saved.country + '"]');
       if (radio) radio.checked = true;
