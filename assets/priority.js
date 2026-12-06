@@ -282,12 +282,15 @@
 
   function readChoice() {
     const q = new URLSearchParams(location.search);
+    if (!q.get("category") && !q.get("country") && !q.get("pd")) {
+      return { category: "eb2", country: "row", pd: "2026-06-22" };
+    }
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { saved = {}; }
     return {
-      category: q.get("category") || saved.category || "",
-      country: q.get("country") || saved.country || "",
-      pd: q.get("pd") || saved.pd || ""
+      category: q.get("category") || saved.category || "eb2",
+      country: q.get("country") || saved.country || "row",
+      pd: q.get("pd") || saved.pd || "2026-06-22"
     };
   }
 

@@ -26,17 +26,17 @@
         <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
         <div class="pills" role="radiogroup" aria-label="Category">
           <label class="pill"><input type="radio" name="category" value="eb1"><span>EB-1</span></label>
-          <label class="pill"><input type="radio" name="category" value="eb2"><span>EB-2</span></label>
+          <label class="pill"><input type="radio" name="category" value="eb2" checked><span>EB-2</span></label>
           <label class="pill"><input type="radio" name="category" value="eb3"><span>EB-3</span></label>
           <label class="pill"><input type="radio" name="category" value="ew"><span>Other Workers</span></label>
         </div>
         <div class="datebar">
           <label for="pd">Priority date</label>
-          <input id="pd" name="pd" type="date" required>
+          <input id="pd" name="pd" type="date" value="2026-06-22" required>
         </div>
         <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
         <div class="pills" role="radiogroup" aria-label="Country of chargeability">
-          <label class="pill"><input type="radio" name="country" value="row"><span>Other countries</span></label>
+          <label class="pill"><input type="radio" name="country" value="row" checked><span>Other countries</span></label>
           <label class="pill"><input type="radio" name="country" value="china"><span>China-mainland</span></label>
           <label class="pill"><input type="radio" name="country" value="india"><span>India</span></label>
           <label class="pill"><input type="radio" name="country" value="mexico"><span>Mexico</span></label>
@@ -49,8 +49,8 @@
     <article class="sheet" aria-live="polite">
       <div class="sheet-hero">
         <p class="kicker" id="bulletin-age">Latest bulletin</p>
-        <h2 id="hero-title">Category</h2>
-        <p id="hero-place">Country</p>
+        <h2 id="hero-title">EB-2</h2>
+        <p id="hero-place">Other Countries and Regions</p>
         <p style="margin-top:12px"><span class="badge wait" id="pd-status">Add a priority date</span></p>
       </div>
       <div class="cutoffs">
@@ -72,6 +72,6 @@
     <p><a href="./">Tools</a> · <a href="case.html">Case status</a> · <a href="method.html">Data and method</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
   </footer>
 </main>
-<script src="assets/priority.js?v=12"></script>
+<script src="assets/priority.js?v=13"></script>
 </body>
 </html>
