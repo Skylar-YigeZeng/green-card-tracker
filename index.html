@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
-<meta name="description" content="Check an employment-based priority date, read a case you paste from myUSCIS, and count pending I-485s. Category, date, and country start empty.">
+<meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory open with that same choice.">
 <link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
@@ -16,7 +16,7 @@
 
   <p class="kicker">Employment-based tools</p>
   <h1>Priority date</h1>
-  <p class="lede">Each tool starts empty. Choose a category, a priority date, and a country on the page you are using.</p>
+  <p class="lede">Choose the category, priority date, and country here. The checker, the case page, and the pending inventory open with this same choice.</p>
 
   <form class="sheet" id="home-choice">
     <div class="sheet-pad">
@@ -46,17 +46,17 @@
   <div class="home-cards" style="margin-top:18px">
     <article class="tool">
       <h2>Check a date</h2>
-      <p>Table A, Table B, and the status. The checker starts with nothing selected.</p>
+      <p>Table A, Table B, and the status for the category, date, and country you chose above.</p>
       <div class="btns"><a href="priority.html">Open the checker</a></div>
     </article>
     <article class="tool">
       <h2>Case status</h2>
-      <p>Paste a case from myUSCIS. The case page does not add a category, date, or country.</p>
+      <p>Paste a case from myUSCIS. This page keeps the priority date you chose above beside it.</p>
       <div class="btns"><a href="case.html">Read a case</a></div>
     </article>
     <article class="tool">
       <h2>Pending inventory</h2>
-      <p>Pending I-485s. The inventory page starts with no country or date.</p>
+      <p>Pending I-485s for this category and country, with this priority date already filled in.</p>
       <div class="btns"><a id="inv-link" href="#home-choice">Choose a category</a></div>
     </article>
   </div>
@@ -90,9 +90,24 @@
     if (Number.isNaN(date.getTime())) return iso;
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
+  try {
+    const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
+    if (saved && names[saved.category]) {
+      const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
+      if (cat) cat.checked = true;
+    }
+    if (saved && places[saved.country]) {
+      const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
+      if (place) place.checked = true;
+    }
+    if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
+  } catch (err) { /* start empty */ }
   function save() {
     const category = picked("category");
     const country = picked("country");
+    try {
+      localStorage.setItem("opendates-priority", JSON.stringify({ category: category, country: country, pd: pd.value }));
+    } catch (err) { /* private mode */ }
     if (paths[category]) {
       inv.href = paths[category];
       inv.textContent = "Open " + names[category] + " inventory";
@@ -104,7 +119,9 @@
     if (names[category]) bits.push(names[category]);
     if (pd.value) bits.push(showDate(pd.value));
     if (places[country]) bits.push(places[country]);
-    line.textContent = bits.length ? bits.join(" · ") : "Nothing is selected yet.";
+    line.textContent = bits.length
+      ? bits.join(" · ") + ". The checker, case status, and inventory use this."
+      : "Nothing is selected yet.";
   }
   form.addEventListener("change", save);
   pd.addEventListener("input", save);

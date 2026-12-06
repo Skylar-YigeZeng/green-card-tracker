@@ -353,6 +353,32 @@
     else ys.value = "";
   }
 
+  function remember() {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { data = {}; }
+    data.category = catId;
+    if (areaId) data.country = areaId;
+    const year = $("y").value;
+    const month = $("m").value;
+    const dayRaw = $("d").value.trim();
+    if (/^\d{4}$/.test(year) && month) {
+      const day = dayRaw ? Math.min(31, Math.max(1, parseInt(dayRaw, 10) || 1)) : 15;
+      data.pd = year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+    }
+    try { localStorage.setItem("opendates-priority", JSON.stringify(data)); } catch (err) { /* private mode */ }
+  }
+
+  function applyDate(saved) {
+    const parts = saved && String(saved.pd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!parts || !engine) return;
+    const year = Number(parts[1]);
+    const month = Number(parts[2]);
+    const day = Number(parts[3]);
+    fillYears(year < engine.YEARS[0] ? "prior" : String(year));
+    if (month >= 1 && month <= 12) $("m").value = String(month);
+    if (day >= 1 && day <= 31) $("d").value = String(day);
+  }
+
   function applyArea(id) {
     const keepYear = $("y").value;
     const keepMonth = $("m").value;
@@ -375,14 +401,24 @@
     $("y").value = "";
     $("d").value = "";
     document.querySelectorAll('input[name="area"]').forEach(function (node) { node.checked = false; });
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "null"); } catch (err) { saved = null; }
+    if (saved && root.INVENTORY[saved.country]) {
+      const radio = document.querySelector('input[name="area"][value="' + saved.country + '"]');
+      if (radio) radio.checked = true;
+      applyArea(saved.country);
+      applyDate(saved);
+      render();
+    }
     ["y", "m", "d"].forEach(id => {
-      $(id).addEventListener("input", render);
-      $(id).addEventListener("change", render);
+      $(id).addEventListener("input", function () { render(); remember(); });
+      $(id).addEventListener("change", function () { render(); remember(); });
     });
     document.querySelectorAll('input[name="area"]').forEach(function (node) {
       node.addEventListener("change", function () {
         if (!node.checked) return;
         applyArea(node.value);
+        remember();
       });
     });
     render();

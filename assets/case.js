@@ -156,6 +156,24 @@
   }
 
   if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", function () {
+    const chosen = document.getElementById("using-choice");
+    if (chosen) {
+      try {
+        const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
+        const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
+        const places = { row: "Other Countries and Regions", china: "China-mainland born", india: "India", mexico: "Mexico", philippines: "Philippines" };
+        if (saved && (saved.pd || names[saved.category] || places[saved.country])) {
+          const bits = [];
+          if (names[saved.category]) bits.push(names[saved.category]);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) {
+            const shown = new Date(saved.pd + "T00:00:00");
+            bits.push("priority date " + (Number.isNaN(shown.getTime()) ? saved.pd : shown.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })));
+          }
+          if (places[saved.country]) bits.push(places[saved.country]);
+          if (bits.length) chosen.textContent = "From the first page: " + bits.join(" · ");
+        }
+      } catch (err) { /* no saved choice */ }
+    }
     const input = document.getElementById("case-json");
     const receipt = document.getElementById("receipt");
     if (!input) return;
