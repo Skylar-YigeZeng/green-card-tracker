@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case status · Open Dates</title>
+<meta name="description" content="Read a USCIS case JSON you already copied from your own signed-in account. The file stays in this browser.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="./">Open Dates</a>
+    <nav aria-label="Site"><a href="./">Tools</a><a href="priority.html">Check a date</a><a href="case.html" aria-current="page">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+  </header>
+
+  <p class="kicker">Your own USCIS account · read locally</p>
+  <h1>Case status</h1>
+  <p class="lede">Paste the case JSON from a USCIS account you are already signed into. This page turns it into a timeline. It does not sign in, and it does not send the file anywhere.</p>
+
+  <div class="desk">
+    <section class="sheet">
+      <div class="sheet-pad">
+        <h2>Load the file</h2>
+        <p>Sign in at <a href="https://myaccount.uscis.gov/sign-in">myaccount.uscis.gov</a> first. Then open your case API in a new tab, copy the JSON, and paste it here.</p>
+        <label class="drop" for="case-file">Upload a JSON file<input id="case-file" type="file" accept=".json,.txt,application/json"></label>
+        <textarea class="json" id="case-json" placeholder="Paste the case JSON here"></textarea>
+        <button class="refresh" id="analyze" type="button">Read case</button>
+        <p class="note" id="case-error" role="alert" hidden></p>
+        <h2 style="margin-top:22px">Open the case API</h2>
+        <p>This only opens the USCIS page. You must already be signed in in this browser. Copy the JSON from that tab yourself.</p>
+        <div class="datebar">
+          <label for="receipt">Receipt</label>
+          <input id="receipt" type="text" maxlength="13" placeholder="IOE0912345678" autocomplete="off" spellcheck="false" style="border:0;background:transparent">
+        </div>
+        <button class="refresh" id="open-api" type="button">Open USCIS case JSON</button>
+      </div>
+    </section>
+
+    <article class="sheet">
+      <div class="sheet-pad" id="case-empty">
+        <h2>Nothing loaded</h2>
+        <p>When a case file is pasted, the receipt, form, dates, and events show up here.</p>
+      </div>
+      <div id="case-output" hidden>
+        <div class="sheet-hero">
+          <p class="kicker" id="case-form">Form</p>
+          <h2 id="case-receipt">Receipt</h2>
+          <p id="case-status">Status</p>
+        </div>
+        <div class="cutoffs">
+          <div><span>Filed</span><b class="num" id="case-filed">—</b></div>
+          <div><span>Days in the file</span><b class="num" id="case-days">—</b></div>
+        </div>
+        <div class="sheet-body">
+          <p class="note">Last update in the file: <b id="case-updated">—</b></p>
+          <h2 style="margin-top:16px">Events</h2>
+          <ul class="timeline" id="case-timeline"></ul>
+          <h2 style="margin-top:16px">What the file shows</h2>
+          <ul class="plain" id="case-flags"></ul>
+          <h2 style="margin-top:16px">Notices</h2>
+          <div id="case-notices"></div>
+          <p class="note">Event names are short labels for codes that appear in public case files. If USCIS included its own description, that text is shown instead. This is not a decision and not legal advice.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>Unofficial. Not affiliated with USCIS. The case file never leaves this browser.</p>
+    <p><a href="priority.html">Check a date</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
+  </footer>
+</main>
+<script src="assets/case.js"></script>
+</body>
+</html>

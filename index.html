@@ -3,64 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Dates · Other Countries and Regions</title>
-<meta name="description" content="Employment-based priority dates for Other Countries and Regions, with the USCIS I-485 inventory and the Visa Bulletin.">
+<title>Open Dates</title>
+<meta name="description" content="Check any employment-based priority date, read a USCIS case file locally, or look at the Rest of World I-485 inventory.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">My priority</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
-  <p class="kicker">Employment-based · Visa Bulletin · USCIS inventory</p>
-  <h1>Other Countries and Regions</h1>
-  <p class="lede">Priority dates for chargeability areas other than mainland China, India, Mexico, and the Philippines. Check one priority date against the latest bulletin, or read the pending I-485 inventory.</p>
+  <p class="kicker">Employment-based · for any chargeability area</p>
+  <h1>Dates, status, and the queue</h1>
+  <p class="lede">Choose a category, a priority date, and a country. The bulletin card matches that choice. A separate page reads a case file you paste from your own USCIS account.</p>
 
-  <div class="home-grid">
-  <div class="card case">
-    <h2>My priority</h2>
-    <p>Choose a category, a priority date, and a country. The checker compares that date with Table A and Table B, and Refresh re-reads the USCIS filing chart.</p>
-    <div class="btns"><a href="priority.html">Open the checker</a></div>
-  </div>
-
-  <div class="stack">
-  <div class="card">
-    <h2>Pending I-485 inventory</h2>
-    <p>Enter a priority date. See how many already-filed I-485s have an earlier date, where that sits in the pending inventory, and how the same month moved across the last three USCIS reports.</p>
-    <div class="btns">
-      <a href="eb1/">EB-1</a>
-      <a href="eb2/">EB-2</a>
-      <a href="eb3/">EB-3</a>
-      <a href="ew/">Other Workers</a>
+  <div class="home-cards">
+    <div class="card">
+      <h2>Check a date</h2>
+      <p>Category, priority date, and country. The page builds Table A, Table B, and the status for that column.</p>
+      <div class="btns"><a href="priority.html">Open the checker</a></div>
     </div>
-    <p class="meta num">USCIS inventory as of November 9, 2026 · Visa Bulletin for December 2026</p>
-  </div>
-
-  <div class="card">
-    <h2>December 2026 cutoff, All Chargeability Areas Except Those Listed</h2>
-    <p>Table A is the final action date. Table B is Dates for Filing. For EB-2, Rest of World, Mexico, and the Philippines are still March 15, 2026 on Table B, against a final action date of April 1, 2025. December did not move either date. “Current” means the bulletin does not impose a cutoff.</p>
-    <div class="tiles" style="margin-top:14px">
-      <div class="tile"><p class="lab">EB-1</p><p class="big" style="font-size:22px">Current</p><p class="sub">Table A and Table B: Current</p></div>
-      <div class="tile"><p class="lab">EB-2 Table B</p><p class="big" style="font-size:22px">Mar 15, 2026</p><p class="sub">Table A: Apr 1, 2025. Same for Mexico and the Philippines. Unchanged.</p></div>
-      <div class="tile"><p class="lab">EB-3</p><p class="big" style="font-size:22px">Jun 15, 2024</p><p class="sub">Filing: Aug 1, 2024</p></div>
-      <div class="tile"><p class="lab">Other Workers</p><p class="big" style="font-size:22px">Jun 1, 2022</p><p class="sub">Filing: Jul 1, 2022</p></div>
+    <div class="card">
+      <h2>Case status</h2>
+      <p>Paste the JSON from a USCIS account you are signed into. The timeline stays in this browser.</p>
+      <div class="btns"><a href="case.html">Read a case</a></div>
     </div>
-    <p class="meta">For December 2026, USCIS designated the Dates for Filing chart for employment-based adjustment. Confirm the current designation on the <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin">USCIS filing-charts page</a> before you file. Source: <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html">Visa Bulletin for December 2026</a>.</p>
+    <div class="card">
+      <h2>Pending inventory</h2>
+      <p>Rest of the World I-485 counts: every chargeability area except mainland China, India, Mexico, and the Philippines.</p>
+      <div class="btns">
+        <a href="eb1/">EB-1</a>
+        <a href="eb2/">EB-2</a>
+        <a href="eb3/">EB-3</a>
+        <a href="ew/">Other</a>
+      </div>
+    </div>
   </div>
-  </div>
-  </div>
-
-  <section class="prose">
-    <h2>What is counted</h2>
-    <ul>
-      <li><b>Pending I-485 filings</b> already at USCIS, from the Rest of the World sheet of the employment-based inventory.</li>
-      <li><b>Visa Bulletin cutoffs</b> for Table A and Table B. The priority tab compares a date you choose with those cutoffs.</li>
-      <li><b>Not included:</b> Department of Labor PERM timing, employer filing history, approval-rate samples, and consular issuance. People who have not filed an I-485 are not in the inventory.</li>
-    </ul>
-    <p class="note">Sources and the limits of the arithmetic are on the <a href="method.html">data and method</a> page.</p>
-  </section>
 
   <footer>
     <p>Public arithmetic. Not legal advice.</p>

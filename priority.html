@@ -3,73 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My priority · Open Dates</title>
-<meta name="description" content="Compare a priority date with the latest employment-based Visa Bulletin dates. Refresh re-reads the USCIS filing chart.">
+<title>Check a date · Open Dates</title>
+<meta name="description" content="Choose a category, priority date, and country. The page builds the matching Visa Bulletin dates and status.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./">Tools</a><a href="priority.html" aria-current="page">My priority</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./">Tools</a><a href="priority.html" aria-current="page">Check a date</a><a href="case.html">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
-  <p class="kicker">Priority date · Visa Bulletin · USCIS chart</p>
-  <h1>My priority</h1>
-  <p class="lede">Choose the category, your priority date, and the country of chargeability. The status is that date compared with the latest bulletin. Refresh reads the USCIS filing-charts page again.</p>
+  <p class="kicker">For any employment-based case</p>
+  <h1>Check a priority date</h1>
+  <p class="lede">Pick the category, the priority date, and the country of chargeability. The bulletin card is built for that combination.</p>
 
-  <form class="card" id="case">
-    <div class="row">
-      <div class="field">
-        <label for="category">Category</label>
-        <select id="category" name="category">
-          <option value="eb1">EB-1</option>
-          <option value="eb2" selected>EB-2 advanced degree professionals</option>
-          <option value="eb3">EB-3</option>
-          <option value="ew">Other Workers</option>
-        </select>
+  <div class="desk">
+    <form class="sheet" id="case">
+      <div class="sheet-pad">
+        <h2>Your case</h2>
+        <p>Anyone can use this. Nothing here is tied to one saved filing.</p>
+        <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
+        <div class="pills" role="radiogroup" aria-label="Category">
+          <label class="pill"><input type="radio" name="category" value="eb1"><span>EB-1</span></label>
+          <label class="pill"><input type="radio" name="category" value="eb2" checked><span>EB-2</span></label>
+          <label class="pill"><input type="radio" name="category" value="eb3"><span>EB-3</span></label>
+          <label class="pill"><input type="radio" name="category" value="ew"><span>Other Workers</span></label>
+        </div>
+        <div class="datebar">
+          <label for="pd">Priority date</label>
+          <input id="pd" name="pd" type="date" required>
+        </div>
+        <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
+        <div class="pills" role="radiogroup" aria-label="Country of chargeability">
+          <label class="pill"><input type="radio" name="country" value="row" checked><span>Other countries</span></label>
+          <label class="pill"><input type="radio" name="country" value="china"><span>China-mainland</span></label>
+          <label class="pill"><input type="radio" name="country" value="india"><span>India</span></label>
+          <label class="pill"><input type="radio" name="country" value="mexico"><span>Mexico</span></label>
+          <label class="pill"><input type="radio" name="country" value="philippines"><span>Philippines</span></label>
+        </div>
+        <p class="hint">Chargeability is country of birth. “Other countries” is All Chargeability Areas Except Those Listed.</p>
       </div>
-      <div class="field">
-        <label for="pd">My priority date</label>
-        <input id="pd" name="pd" type="date" value="2026-06-22" required>
-      </div>
-      <div class="field">
-        <label for="country">Country</label>
-        <select id="country" name="country">
-          <option value="row" selected>Other Countries and Regions</option>
-          <option value="china">China-mainland born</option>
-          <option value="india">India</option>
-          <option value="mexico">Mexico</option>
-          <option value="philippines">Philippines</option>
-        </select>
-      </div>
-    </div>
-    <p class="hint">Other Countries and Regions is the Visa Bulletin column “All Chargeability Areas Except Those Listed.” Chargeability is country of birth.</p>
-  </form>
+    </form>
 
-  <div class="card case" style="margin-top:18px">
-    <h2>Status</h2>
-    <p><span class="badge wait" id="pd-status">Waiting for priority date</span></p>
-    <ul class="status-list">
-      <li><span>Latest bulletin</span><b class="num" id="bulletin-age">December 2026</b></li>
-      <li><span>Final Action Date (Table A)</span><b class="num" id="table-a">Apr 1, 2025</b></li>
-      <li><span>Filing date (Table B)</span><b class="num" id="table-b">Mar 15, 2026</b></li>
-    </ul>
-    <p class="note" id="pd-why"></p>
-    <button class="refresh" id="refresh" type="button">Refresh dates</button>
-    <p class="note" id="refresh-note" role="status"></p>
-    <p class="note" id="source-note"></p>
+    <article class="sheet" aria-live="polite">
+      <div class="sheet-hero">
+        <p class="kicker" id="bulletin-age">Latest bulletin</p>
+        <h2 id="hero-title">EB-2</h2>
+        <p id="hero-place">Other Countries and Regions</p>
+        <p style="margin-top:12px"><span class="badge wait" id="pd-status">Add a priority date</span></p>
+      </div>
+      <div class="cutoffs">
+        <div><span>Final Action · Table A</span><b class="num" id="table-a">—</b></div>
+        <div><span>Filing date · Table B</span><b class="num" id="table-b">—</b></div>
+      </div>
+      <div class="sheet-body">
+        <p class="note" id="chosen-date"></p>
+        <p class="note" id="pd-why"></p>
+        <button class="refresh" id="refresh" type="button">Refresh dates</button>
+        <p class="note" id="refresh-note" role="status"></p>
+        <p class="note" id="source-note"></p>
+      </div>
+    </article>
   </div>
-
-  <section class="prose">
-    <h2>What Refresh does</h2>
-    <p>The button re-reads the public <a href="https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/adjustment-of-status-filing-charts-from-the-visa-bulletin">USCIS filing-charts page</a>, follows the employment chart USCIS currently designates, and compares that table with the previous month’s USCIS chart. The priority date stays in this browser. It is not part of the request. uscis.gov does not let another website read its pages directly, so the read goes through a public text copy of that same URL.</p>
-    <p>For December 2026, USCIS told employment-based applicants to use Dates for Filing. That page reprints Table B. Table A stays the final action date from the Visa Bulletin until a USCIS chart page includes it. A date that falls on the cutoff day is not earlier than the cutoff. This is not legal advice.</p>
-  </section>
 
   <footer>
     <p>Public arithmetic. Not legal advice.</p>
-    <p><a href="./">Tools</a> · <a href="method.html">Data and method</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
+    <p><a href="./">Tools</a> · <a href="case.html">Case status</a> · <a href="method.html">Data and method</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
   </footer>
 </main>
 <script src="assets/priority.js"></script>

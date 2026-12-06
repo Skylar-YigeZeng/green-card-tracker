@@ -278,11 +278,14 @@
     return next;
   }
 
+  function chosen(form, name) {
+    const node = form.querySelector('[name="' + name + '"]:checked');
+    return node ? node.value : "";
+  }
+
   function mount() {
     const form = document.getElementById("case");
-    const category = document.getElementById("category");
     const pd = document.getElementById("pd");
-    const country = document.getElementById("country");
     const status = document.getElementById("pd-status");
     const why = document.getElementById("pd-why");
     const bulletin = document.getElementById("bulletin-age");
@@ -291,30 +294,37 @@
     const source = document.getElementById("source-note");
     const button = document.getElementById("refresh");
     const note = document.getElementById("refresh-note");
+    const heroTitle = document.getElementById("hero-title");
+    const heroPlace = document.getElementById("hero-place");
+    const chosenDate = document.getElementById("chosen-date");
     let state = seed();
 
     try {
       const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-      if (saved && CAT[saved.category] && COUNTRY[saved.country] && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) {
-        category.value = saved.category;
-        country.value = saved.country;
-        pd.value = saved.pd;
+      if (saved && CAT[saved.category]) {
+        const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
+        if (cat) cat.checked = true;
       }
-    } catch (err) { /* keep the defaults */ }
+      if (saved && COUNTRY[saved.country]) {
+        const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
+        if (place) place.checked = true;
+      }
+      if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
+    } catch (err) { /* keep the starting choice */ }
 
     function save() {
       try {
         localStorage.setItem("opendates-priority", JSON.stringify({
-          category: category.value,
-          country: country.value,
+          category: chosen(form, "category"),
+          country: chosen(form, "country"),
           pd: pd.value
         }));
       } catch (err) { /* private mode */ }
     }
 
     function draw() {
-      const cat = category.value;
-      const place = country.value;
+      const cat = chosen(form, "category");
+      const place = chosen(form, "country");
       const a = cell(state.A, cat, place);
       const b = cell(state.B, cat, place);
       const result = judge(pd.value, a, b);
@@ -324,6 +334,9 @@
       if (place !== "row") {
         why.textContent += " The inventory tabs count Rest of the World only. This cutoff is the bulletin column for " + COUNTRY[place] + ".";
       }
+      if (heroTitle) heroTitle.textContent = CAT[cat] || "Category";
+      if (heroPlace) heroPlace.textContent = COUNTRY[place] || "";
+      if (chosenDate) chosenDate.textContent = pd.value ? "Priority date " + formatDate(pd.value) : "Enter a priority date to see whether it is before these cutoffs.";
       bulletin.textContent = bulletinLine(state);
       tableA.textContent = withMove(a, prevCell(state.A, cat, place));
       tableB.textContent = withMove(b, prevCell(state.B, cat, place));
