@@ -426,6 +426,22 @@
       });
     });
     render();
+    if (!root.OpenDatesLive) return;
+    let note = document.getElementById("live-note");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "live-note";
+      note.className = "note";
+      const lede = document.querySelector("main > .lede");
+      if (lede) lede.insertAdjacentElement("afterend", note);
+    }
+    note.textContent = "Checking USCIS for a newer inventory and bulletin…";
+    root.OpenDatesLive.pull(root.INVENTORY).then(function (result) {
+      if (areaId) applyArea(areaId);
+      note.textContent = result.message;
+    }).catch(function () {
+      note.textContent = "The live USCIS read failed. Showing the inventory saved with this page.";
+    });
   }
 
   init();

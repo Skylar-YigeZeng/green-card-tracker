@@ -371,19 +371,25 @@
     form.addEventListener("change", function () { save(); draw(); });
     pd.addEventListener("input", function () { save(); draw(); });
     save();
-    button.addEventListener("click", async function () {
+    let busy = false;
+    async function runRefresh() {
+      if (busy) return;
+      busy = true;
       button.disabled = true;
-      note.textContent = "Refreshing the Visa Bulletin from the USCIS filing-charts page…";
+      note.textContent = "Checking the USCIS filing chart…";
       try {
-        state = await refresh(state);
-        note.textContent = "Rechecked the USCIS filing-charts page for " + state.month + ".";
+        state = root.OpenDatesLive ? await root.OpenDatesLive.bulletin(true) : await refresh(state);
+        note.textContent = "Rechecked the USCIS filing chart for " + state.month + ".";
       } catch (err) {
-        note.textContent = "The live USCIS read failed. Showing the last dates read from USCIS. " + (err && err.message ? err.message : "");
+        note.textContent = "The live USCIS read failed. Showing the dates saved with this page. " + (err && err.message ? err.message : "");
       }
       draw();
       button.disabled = false;
-    });
+      busy = false;
+    }
+    button.addEventListener("click", runRefresh);
     draw();
+    runRefresh();
   }
 
   return {

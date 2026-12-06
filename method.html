@@ -40,7 +40,7 @@
     <p>The priority tab compares one date with Table A and Table B for EB-1, EB-2, EB-3, and Other Workers, across the five Visa Bulletin columns. A date on the cutoff day is not earlier than the cutoff. Refresh re-reads the USCIS filing-charts page and the employment chart it designates, then compares that table with the previous month’s USCIS chart. For December 2026 that chart is Dates for Filing, so Refresh updates Table B. Table A remains the Visa Bulletin final action date unless the USCIS page reprints it.</p>
 
     <h2>Updates</h2>
-    <p>Replace the workbooks in <code>data/uscis/</code> and run <code>python3 scripts/build_inventory.py</code>. Then update the bulletin dates in that script. The category pages read <code>assets/inventory.js</code>.</p>
+    <p>Refreshing the checker or an inventory page re-reads the USCIS filing chart and the latest employment inventory workbooks. The page still shows the copy saved with the site if that read fails. Replacing the workbooks in <code>data/uscis/</code> and running <code>python3 scripts/build_inventory.py</code> updates that saved copy.</p>
   </section>
 
   <footer>
