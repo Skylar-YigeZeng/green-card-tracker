@@ -227,3 +227,23 @@ textarea.json{
   .desk,.home-cards{grid-template-columns:1fr}
   .sheet-hero h2{font-size:28px}
 }
+.card,.sheet,.tool,form{
+  background:linear-gradient(165deg,#7eb6ff 0%,#3b82f6 46%,#1d4ed8 100%);
+  color:#fff;border:0;
+}
+.card h2,.card p,.card .meta,.card .note,
+.sheet h2,.sheet p,.sheet .note,.sheet .hint,.sheet .step,
+.tool h2,.tool p,
+form,.form legend,.form .hint{
+  color:#fff;
+}
+.sheet a:not(.refresh){color:#fff}
+.sheet-hero{background:transparent;color:#fff}
+.sheet-hero .kicker,.sheet-hero h2,.sheet-hero p{color:#fff}
+.sheet-hero .kicker{color:rgba(255,255,255,.78)}
+.cutoffs,.cutoffs b{color:#172033}
+.cutoffs span{color:#6b7890}
+.tool .btns a{background:#fff;color:#1d4ed8;border-color:#fff}
+.tool .btns a:hover{background:#111827;color:#fff}
+.timeline li{border-top-color:rgba(255,255,255,.28)}
+.timeline span{color:rgba(255,255,255,.8)}
