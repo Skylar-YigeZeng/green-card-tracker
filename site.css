@@ -194,25 +194,23 @@ footer{border-top-color:rgba(255,255,255,.28)}
 .sheet-body{padding:18px 22px 22px}
 .sheet-body .refresh{margin-top:14px}
 .home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.home-cards>.card{
-  display:flex;flex-direction:column;align-self:stretch;height:auto;min-height:100%;margin:0;
+.tool{
+  display:flex;flex-direction:column;align-self:stretch;margin:0;min-height:100%;
+  background:#fff;color:var(--ink);border-radius:24px;padding:22px 20px 18px;
+  box-shadow:0 16px 36px rgba(18,48,120,.14);
   transition:transform .22s ease,box-shadow .22s ease;
 }
-.home-cards>.card + .card{margin-top:0}
+.tool h2{margin:0 0 8px;font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:26px;font-weight:600;line-height:1.15;color:#172033}
+.tool p{flex:1 1 auto;min-height:4.8em;margin:0;color:#3d4b63}
+.tool .btns{margin-top:auto;padding-top:18px;min-height:46px;align-items:stretch}
+.tool .btns a{display:flex;align-items:center;justify-content:center}
+.tool:hover,.tool:focus-within{transform:scale(1.045);z-index:2;box-shadow:0 22px 44px rgba(18,48,120,.24)}
 a.refresh{text-decoration:none;text-align:center;color:#f7f4ee}
 .step{margin:18px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b7890}
 .sheet-pad>.step:first-child{margin-top:0}
-.home-cards>.card:hover,.home-cards>.card:focus-within{
-  transform:scale(1.045);z-index:2;
-  box-shadow:0 22px 44px rgba(18,48,120,.24);
-}
-.home-cards .card h2{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:26px;font-weight:600}
-.home-cards .card p{flex:1 1 auto;min-height:4.8em}
-.home-cards .btns{margin-top:auto;padding-top:18px;min-height:46px;align-items:stretch}
-.home-cards .btns a{display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){
-  .home-cards>.card{transition:none}
-  .home-cards>.card:hover,.home-cards>.card:focus-within{transform:none}
+  .tool{transition:none}
+  .tool:hover,.tool:focus-within{transform:none}
 }
 .drop{
   display:block;margin-top:12px;padding:16px;border-radius:16px;background:#f4f7fb;
