@@ -299,44 +299,26 @@
     const chosenDate = document.getElementById("chosen-date");
     let state = seed();
 
-    try {
-      const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-      if (saved && CAT[saved.category]) {
-        const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
-        if (cat) cat.checked = true;
-      }
-      if (saved && COUNTRY[saved.country]) {
-        const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
-        if (place) place.checked = true;
-      }
-      if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
-    } catch (err) { /* keep the starting choice */ }
-
-    function save() {
-      try {
-        localStorage.setItem("opendates-priority", JSON.stringify({
-          category: chosen(form, "category"),
-          country: chosen(form, "country"),
-          pd: pd.value
-        }));
-      } catch (err) { /* private mode */ }
-    }
-
     function draw() {
       const cat = chosen(form, "category");
       const place = chosen(form, "country");
       const a = cell(state.A, cat, place);
       const b = cell(state.B, cat, place);
-      const result = judge(pd.value, a, b);
+      const ready = cat && place && pd.value;
+      const result = ready ? judge(pd.value, a, b) : {
+        state: "wait",
+        label: !cat || !place ? "Choose a category and a country" : "Enter a priority date",
+        why: "Nothing is filled in ahead of time. Pick the category, the priority date, and the country."
+      };
       status.className = "badge " + result.state;
       status.textContent = result.label;
       why.textContent = result.why;
       if (heroTitle) heroTitle.textContent = CAT[cat] || "Category";
-      if (heroPlace) heroPlace.textContent = COUNTRY[place] || "";
+      if (heroPlace) heroPlace.textContent = COUNTRY[place] || "Country";
       if (chosenDate) chosenDate.textContent = pd.value ? "Priority date " + formatDate(pd.value) : "Enter a priority date to see whether it is before these cutoffs.";
       bulletin.textContent = bulletinLine(state);
-      tableA.textContent = withMove(a, prevCell(state.A, cat, place));
-      tableB.textContent = withMove(b, prevCell(state.B, cat, place));
+      tableA.textContent = cat && place ? withMove(a, prevCell(state.A, cat, place)) : "—";
+      tableB.textContent = cat && place ? withMove(b, prevCell(state.B, cat, place)) : "—";
       const bits = [];
       bits.push("USCIS designated " + (state.chart === "A" ? "Final Action Dates" : "Dates for Filing") + " for employment-based adjustment in " + state.month + ".");
       if (state.B.live) bits.push("Table B was read from the USCIS chart.");
@@ -344,8 +326,8 @@
       source.innerHTML = bits.join(" ") + " <a href=\"" + state.page + "\">USCIS chart</a> · <a href=\"" + state.charts + "\">Which chart to use</a> · <a href=\"" + state.bulletin + "\">Visa Bulletin</a>.";
     }
 
-    form.addEventListener("change", function () { save(); draw(); });
-    pd.addEventListener("input", function () { save(); draw(); });
+    form.addEventListener("change", draw);
+    pd.addEventListener("input", draw);
     button.addEventListener("click", async function () {
       button.disabled = true;
       note.textContent = "Refreshing the Visa Bulletin from the USCIS filing-charts page…";

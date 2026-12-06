@@ -103,8 +103,8 @@
   const catId = document.body.dataset.cat;
   if (!catId || !root.INVENTORY) return;
   const $ = id => document.getElementById(id);
-  let engine = createEngine(root.INVENTORY.row, catId);
-  let areaId = "row";
+  let engine = null;
+  let areaId = "";
 
   function showCell(x) {
     return x === null ? "<10" : engine.fmt(x);
@@ -121,12 +121,25 @@
   }
 
   function render() {
+    const out = $("out");
+    if (!areaId || !engine) {
+      out.innerHTML = '<p class="statusline">Choose a chargeability area, then a priority date.</p>';
+      if ($("chart")) $("chart").innerHTML = "";
+      if ($("xlab")) $("xlab").innerHTML = "";
+      if ($("readout")) $("readout").textContent = "";
+      if ($("tbl")) $("tbl").innerHTML = "";
+      return;
+    }
     const yv = $("y").value;
     const m = +$("m").value;
     const dRaw = $("d").value.trim();
     const day = dRaw ? Math.min(31, Math.max(1, parseInt(dRaw, 10) || 0)) || null : null;
-    const out = $("out");
     const { cat, snaps, latest } = engine;
+    if (!yv || !m) {
+      out.innerHTML = '<p class="statusline">Choose the year and month of the priority date.</p>';
+      drawChart(null);
+      return;
+    }
     if (yv === "prior") {
       const p = engine.sumAll(latest, catId, "est") - engine.YEARS.reduce((a, y) => a + sum(rowOf(latest, catId, y), "est"), 0);
       out.innerHTML = '<span class="badge current">In the oldest bucket</span>'
@@ -328,58 +341,40 @@
 
   function fillYears(selected) {
     const ys = $("y");
-    const prev = selected || ys.value;
+    const prev = selected != null ? String(selected) : ys.value;
     const years = engine.YEARS.slice();
     const extra = prev && prev !== "prior" ? Number(prev) : 0;
     if (extra && years.indexOf(extra) === -1) years.push(extra);
     years.sort(function (a, b) { return a - b; });
-    ys.innerHTML = '<option value="prior">Before ' + engine.YEARS[0] + "</option>" + years.map(function (y) {
+    ys.innerHTML = '<option value="">Year</option><option value="prior">Before ' + engine.YEARS[0] + "</option>" + years.map(function (y) {
       return '<option value="' + y + '">' + y + "</option>";
     }).join("");
     if (prev && Array.prototype.some.call(ys.options, function (o) { return o.value === prev; })) ys.value = prev;
-    else ys.value = String(engine.cat.defaultPd[0]);
-  }
-
-  function remember() {
-    let data = {};
-    try { data = JSON.parse(localStorage.getItem("opendates-priority") || "{}") || {}; } catch (err) { data = {}; }
-    data.country = areaId;
-    data.category = catId;
-    try { localStorage.setItem("opendates-priority", JSON.stringify(data)); } catch (err) { /* private mode */ }
+    else ys.value = "";
   }
 
   function applyArea(id) {
-    areaId = root.INVENTORY[id] ? id : "row";
+    const keepYear = $("y").value;
+    const keepMonth = $("m").value;
+    const keepDay = $("d").value;
+    areaId = root.INVENTORY[id] ? id : "";
+    if (!areaId) return;
     engine = createEngine(root.INVENTORY[areaId], catId);
-    const radio = document.querySelector('input[name="area"][value="' + areaId + '"]');
-    if (radio) radio.checked = true;
-    fillYears();
+    fillYears(keepYear);
+    if (keepMonth) $("m").value = keepMonth;
+    $("d").value = keepDay;
     paint();
     render();
   }
 
   function init() {
     const msel = $("m");
-    msel.innerHTML = Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '">' + monthName(i + 1) + "</option>").join("");
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem("opendates-priority") || "null"); } catch (err) { saved = null; }
-    areaId = saved && root.INVENTORY[saved.country] ? saved.country : "row";
-    engine = createEngine(root.INVENTORY[areaId], catId);
-    const radio = document.querySelector('input[name="area"][value="' + areaId + '"]');
-    if (radio) radio.checked = true;
-    msel.value = String(engine.cat.defaultPd[1]);
-    let selected = String(engine.cat.defaultPd[0]);
-    const parts = saved && String(saved.pd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (parts) {
-      const year = Number(parts[1]);
-      const month = Number(parts[2]);
-      const day = Number(parts[3]);
-      selected = year < engine.YEARS[0] ? "prior" : String(year);
-      if (month >= 1 && month <= 12) msel.value = String(month);
-      if (day >= 1 && day <= 31) $("d").value = String(day);
-    }
-    fillYears(selected);
-    paint();
+    msel.innerHTML = '<option value="">Month</option>' + Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '">' + monthName(i + 1) + "</option>").join("");
+    $("y").innerHTML = '<option value="">Year</option>';
+    msel.value = "";
+    $("y").value = "";
+    $("d").value = "";
+    document.querySelectorAll('input[name="area"]').forEach(function (node) { node.checked = false; });
     ["y", "m", "d"].forEach(id => {
       $(id).addEventListener("input", render);
       $(id).addEventListener("change", render);
@@ -388,7 +383,6 @@
       node.addEventListener("change", function () {
         if (!node.checked) return;
         applyArea(node.value);
-        remember();
       });
     });
     render();

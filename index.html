@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
-<meta name="description" content="Check an employment-based priority date, read a case you paste from myUSCIS, and count pending I-485s for Rest of the World, China, India, Mexico, or the Philippines.">
+<meta name="description" content="Check an employment-based priority date, read a case you paste from myUSCIS, and count pending I-485s. Category, date, and country start empty.">
 <link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
@@ -14,16 +14,16 @@
     <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
-  <p class="kicker">Choose once · used on every tool</p>
-  <h1>Your case</h1>
-  <p class="lede">Pick the category, priority date, and country here. The checker, the case page, and the pending inventory open with this same date.</p>
+  <p class="kicker">Employment-based tools</p>
+  <h1>Priority date</h1>
+  <p class="lede">Each tool starts empty. Choose a category, a priority date, and a country on the page you are using.</p>
 
   <form class="sheet" id="home-choice">
     <div class="sheet-pad">
       <p class="lab" style="margin:0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
       <div class="pills" role="radiogroup" aria-label="Category">
         <label class="pill"><input type="radio" name="category" value="eb1"><span>EB-1</span></label>
-        <label class="pill"><input type="radio" name="category" value="eb2" checked><span>EB-2</span></label>
+        <label class="pill"><input type="radio" name="category" value="eb2"><span>EB-2</span></label>
         <label class="pill"><input type="radio" name="category" value="eb3"><span>EB-3</span></label>
         <label class="pill"><input type="radio" name="category" value="ew"><span>Other Workers</span></label>
       </div>
@@ -33,31 +33,31 @@
       </div>
       <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
       <div class="pills" role="radiogroup" aria-label="Country of chargeability">
-        <label class="pill"><input type="radio" name="country" value="row" checked><span>Other countries</span></label>
+        <label class="pill"><input type="radio" name="country" value="row"><span>Other countries</span></label>
         <label class="pill"><input type="radio" name="country" value="china"><span>China-mainland</span></label>
         <label class="pill"><input type="radio" name="country" value="india"><span>India</span></label>
         <label class="pill"><input type="radio" name="country" value="mexico"><span>Mexico</span></label>
         <label class="pill"><input type="radio" name="country" value="philippines"><span>Philippines</span></label>
       </div>
-      <p class="note" id="choice-line">Choose a priority date. The three tools below keep it.</p>
+      <p class="note" id="choice-line">Nothing is selected yet.</p>
     </div>
   </form>
 
   <div class="home-cards" style="margin-top:18px">
     <article class="tool">
       <h2>Check a date</h2>
-      <p>Table A, Table B, and the status for the category and country you just chose.</p>
+      <p>Table A, Table B, and the status. The checker starts with nothing selected.</p>
       <div class="btns"><a href="priority.html">Open the checker</a></div>
     </article>
     <article class="tool">
       <h2>Case status</h2>
-      <p>The case page keeps this priority date beside the USCIS file you paste.</p>
+      <p>Paste a case from myUSCIS. The case page does not add a category, date, or country.</p>
       <div class="btns"><a href="case.html">Read a case</a></div>
     </article>
     <article class="tool">
       <h2>Pending inventory</h2>
-      <p>Pending I-485s for this category and country, with this priority date already filled in.</p>
-      <div class="btns"><a id="inv-link" href="eb2/">Open EB-2 inventory</a></div>
+      <p>Pending I-485s. The inventory page starts with no country or date.</p>
+      <div class="btns"><a id="inv-link" href="#home-choice">Choose a category</a></div>
     </article>
   </div>
 
@@ -90,28 +90,21 @@
     if (Number.isNaN(date.getTime())) return iso;
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
-  try {
-    const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-    if (saved && names[saved.category]) {
-      const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
-      if (cat) cat.checked = true;
-    }
-    if (saved && places[saved.country]) {
-      const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
-      if (place) place.checked = true;
-    }
-    if (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.pd || "")) pd.value = saved.pd;
-  } catch (err) { /* start from the defaults */ }
   function save() {
     const category = picked("category");
     const country = picked("country");
-    const data = { category: category, country: country, pd: pd.value };
-    try { localStorage.setItem("opendates-priority", JSON.stringify(data)); } catch (err) { /* private mode */ }
-    inv.href = paths[category] || "eb2/";
-    inv.textContent = "Open " + (names[category] || "EB-2") + " inventory";
-    line.textContent = pd.value
-      ? names[category] + " · " + showDate(pd.value) + " · " + places[country] + ". The checker, case status, and inventory use this."
-      : "Choose a priority date. The three tools below keep it.";
+    if (paths[category]) {
+      inv.href = paths[category];
+      inv.textContent = "Open " + names[category] + " inventory";
+    } else {
+      inv.href = "#home-choice";
+      inv.textContent = "Choose a category";
+    }
+    const bits = [];
+    if (names[category]) bits.push(names[category]);
+    if (pd.value) bits.push(showDate(pd.value));
+    if (places[country]) bits.push(places[country]);
+    line.textContent = bits.length ? bits.join(" · ") : "Nothing is selected yet.";
   }
   form.addEventListener("change", save);
   pd.addEventListener("input", save);
