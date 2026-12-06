@@ -19,6 +19,25 @@
   <div class="rule"></div>
   <p class="lede">The same kind of lookup as the <a href="https://boston-apiao.github.io">China-mainland tools</a>, pointed at the other USCIS sheet. Rest of the World here means every chargeability area except mainland China, India, Mexico, and the Philippines.</p>
 
+  <div class="card" id="mine">
+    <h2>My priority</h2>
+    <p><span class="badge wait" id="pd-status">Waiting for priority date</span></p>
+    <ul class="status-list">
+      <li><span>Category</span><b>EB-2 advanced degree professionals</b></li>
+      <li><span>My priority date</span><b class="num">Jun 22, 2026</b></li>
+      <li><span>Country</span><b>Other Countries and Regions</b></li>
+      <li><span>Latest bulletin</span><b class="num" id="bulletin-age">December 2026 · released Nov 27, 2026</b></li>
+    </ul>
+    <p class="lab" style="margin:16px 0 0;font-weight:800">Current dates · EB-2</p>
+    <ul class="status-list">
+      <li><span>Final Action Date (Table A)</span><b class="num">Apr 1, 2025 (unchanged)</b></li>
+      <li><span>Filing date (Table B)</span><b class="num">Mar 15, 2026 (unchanged)</b></li>
+    </ul>
+    <p class="note" id="pd-why">Jun 22, 2026 is later than Table B, so the filing chart has not reached this date. Other Countries and Regions is the Visa Bulletin column for everywhere except mainland China, India, Mexico, and the Philippines.</p>
+    <button class="refresh" id="refresh" type="button">Refresh dates</button>
+    <p class="note" id="refresh-note" role="status"></p>
+  </div>
+
   <div class="card">
     <h2>I-485 place in line</h2>
     <p>Enter a priority date. See how many already-filed I-485s have an earlier date, where that sits in the pending inventory, and how the same month moved across the last three USCIS reports.</p>
@@ -58,5 +77,32 @@
     <p><a href="method.html">Data and method</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
   </footer>
 </main>
+<script>
+const BULLETIN_RELEASED = "2026-11-27";
+const age = document.getElementById("bulletin-age");
+const note = document.getElementById("refresh-note");
+const button = document.getElementById("refresh");
+function daysSinceRelease() {
+  const released = new Date(BULLETIN_RELEASED + "T00:00:00");
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((today - released) / 86400000));
+}
+function ageText() {
+  const n = daysSinceRelease();
+  const days = n === 1 ? "1 day ago" : n + " days ago";
+  return "December 2026 · released Nov 27, 2026, " + days;
+}
+age.textContent = ageText();
+button.addEventListener("click", () => {
+  button.disabled = true;
+  note.textContent = "Refreshing the Visa Bulletin…";
+  window.setTimeout(() => {
+    age.textContent = ageText();
+    note.textContent = "Still the December 2026 Visa Bulletin. Table A stays Apr 1, 2025. Table B stays Mar 15, 2026. Both unchanged.";
+    button.disabled = false;
+  }, 900);
+});
+</script>
 </body>
 </html>

@@ -40,7 +40,13 @@ section{margin-top:28px}
 .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btns a{flex:1 1 0;text-align:center;padding:11px 8px;border-radius:10px;font-weight:800;font-size:15px;
   text-decoration:none;min-height:46px;background:var(--ink);color:var(--bg);white-space:nowrap}
-.btns a:hover{background:var(--accent);color:#fff}
+.btns a:hover,.refresh:hover{background:var(--accent);color:#fff}
+.refresh{display:block;width:100%;margin-top:14px;padding:11px 8px;border:0;border-radius:10px;font:inherit;font-weight:800;font-size:15px;min-height:46px;background:var(--ink);color:var(--bg);cursor:pointer}
+.refresh:disabled{opacity:.7;cursor:progress}
+.status-list{margin:12px 0 0;padding:0;list-style:none}
+.status-list li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.status-list span{color:var(--ink2)}
+.status-list b{text-align:right}
 .prose p{margin:0 0 14px}
 .prose ul{padding-left:20px;margin:0 0 14px;color:var(--ink2);font-size:15px}
 .prose li{margin-bottom:8px}
