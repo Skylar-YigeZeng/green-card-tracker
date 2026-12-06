@@ -6,7 +6,7 @@ Rest of the World, in the USCIS employment-based inventory, is every chargeabili
 
 The category pages estimate how many pending I-485s have an earlier priority date. They use the USCIS workbooks in `data/uscis/` (September 3, October 5, and November 9, 2026) and the December 2026 Visa Bulletin.
 
-The EB-1 page also reports Table B time: the first Visa Bulletin month whose Dates for Filing chart covered that priority date. Table B for this chargeability area has been Current since December 2019.
+EB-2 Table B for Rest of World, Mexico, and the Philippines is still March 15, 2026. The final action date is April 1, 2025. EB-1 Table A and Table B are both Current for those three chargeability areas.
 
 PERM timing, employer PERM records, and the NIW approval percentiles on the China site are not chargeability tables, so they are not rebuilt here.
 

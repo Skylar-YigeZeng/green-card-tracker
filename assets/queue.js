@@ -111,47 +111,6 @@
     return a;
   }
 
-  function tableBCutoff(by, bm) {
-    const key = by * 12 + bm;
-    const series = root.EB1_TABLE_B;
-    for (const span of series.limited) {
-      const a = span.from[0] * 12 + span.from[1];
-      const b = span.to[0] * 12 + span.to[1];
-      if (key >= a && key <= b) return span.date;
-    }
-    return null;
-  }
-  function tableBTile(y, m, day) {
-    const series = root.EB1_TABLE_B;
-    const pd = [y, m, day];
-    const pdTxt = engine.monthName(m) + " " + day + ", " + y;
-    if (engine.cmp([y, m], series.end) > 0) {
-      return '<div class="tile wide"><p class="lab">EB-1 Table B time</p><p class="sub" style="font-size:14.5px;color:var(--ink2)">This priority date is later than the December 2026 bulletin. That bulletin’s Table B is Current, so the chart itself is not what would hold the date back. A later bulletin is not in this file.</p></div>';
-    }
-    let yy = y;
-    let mm = m;
-    if (engine.cmp([yy, mm], series.start) < 0) { yy = series.start[0]; mm = series.start[1]; }
-    let first = null;
-    while (engine.cmp([yy, mm], series.end) <= 0) {
-      const cut = tableBCutoff(yy, mm);
-      if (!cut || engine.cmp(pd, cut) < 0) { first = { y: yy, m: mm, cut: cut }; break; }
-      mm += 1;
-      if (mm > 12) { mm = 1; yy += 1; }
-    }
-    const when = engine.monthName(first.m) + " " + first.y;
-    const listed = first.cut ? engine.bulletinText(first.cut) : "Current";
-    const gap = (first.y - y) * 12 + (first.m - m);
-    let sentence;
-    if (gap <= 0) {
-      sentence = "No Table B wait. In the " + when + " Visa Bulletin, Dates for Filing was " + listed + ", which already covered " + pdTxt + ".";
-    } else {
-      sentence = when + " bulletin, " + gap + (gap === 1 ? " month" : " months") + " after this priority date. That was the first month Table B moved past " + pdTxt + " (it read " + listed + ").";
-    }
-    return '<div class="tile wide"><p class="lab">EB-1 Table B time</p>'
-      + '<p class="big" style="font-size:28px">' + (gap <= 0 ? "No wait" : when) + "</p>"
-      + '<p class="sub" style="font-size:14.5px;color:var(--ink2)">' + sentence + " Table B has been Current in every bulletin since December 2019, including December 2026.</p></div>";
-  }
-
   function render() {
     const yv = $("y").value;
     const m = +$("m").value;
@@ -173,17 +132,20 @@
     const dffTxt = engine.bulletinText(cat.dff);
     let h = "";
     if (r.state === "current") {
-      h += '<span class="badge current">Visa number is available</span>';
+      h += '<span class="badge current">Inside Table A</span>';
       h += '<p class="statusline">Priority date ' + pdTxt + " is earlier than the " + root.ROW.bulletin.label
-        + " final action date (" + fadTxt + "). A number can be used. Approval still waits on the field office, and it is not strictly priority-date order.</p>";
+        + " final action date, Table A (" + fadTxt + "). A number can be used. Approval still waits on the field office, and it is not strictly priority-date order.</p>";
     } else if (r.state === "canfile") {
-      h += '<span class="badge canfile">You can file. Approval waits.</span>';
-      h += '<p class="statusline">Priority date ' + pdTxt + " is later than the final action date (" + fadTxt
-        + ") and earlier than the dates-for-filing date (" + dffTxt + "). In a month when USCIS uses the filing chart, you can file the I-485 and request work and travel documents. Approval waits until the final action date passes your priority date.</p>";
+      h += '<span class="badge canfile">Inside Table B only</span>';
+      h += '<p class="statusline">Priority date ' + pdTxt + " is later than Table A (" + fadTxt
+        + ") and earlier than Table B, Dates for Filing (" + dffTxt + "). In a month when USCIS uses Table B, you can file the I-485. Approval waits until Table A passes your priority date.</p>";
     } else {
-      h += '<span class="badge wait">Too late to file</span>';
-      h += '<p class="statusline">Priority date ' + pdTxt + " is later than the " + root.ROW.bulletin.label
-        + " dates-for-filing date (" + dffTxt + "). Filing waits until that chart reaches you.</p>";
+      h += '<span class="badge wait">Later than Table B</span>';
+      h += '<p class="statusline">Priority date ' + pdTxt + " is not earlier than the " + root.ROW.bulletin.label
+        + " Table B date (" + dffTxt + "). Filing waits until Table B moves past it. Table A is " + fadTxt + ".</p>";
+    }
+    if (catId === "eb2") {
+      h += '<p class="note callout"><b>EB-2 Table B is still March 15, 2026</b> for Rest of World, Mexico, and the Philippines. Table A is still April 1, 2025. December 2026 did not change either date.</p>';
     }
     if (!day && cat.fad && y === cat.fad[0] && m === cat.fad[1] && cat.fad[2] > 1) {
       h += '<p class="note"><b>This month is split.</b> The final action date is ' + cat.fad[2]
@@ -220,7 +182,6 @@
       + '<div class="trend num">' + c.map((s, i) => (i ? '<span class="arrow" aria-hidden="true">→</span>' : "") + "<span>" + s.short + "<b>" + showCell(s.n) + "</b></span>").join("") + "</div>"
       + '<p class="sub">Report dates are in 2026. ' + delta + "</p></div>";
 
-    if (catId === "eb1" && root.EB1_TABLE_B) h += tableBTile(y, m, day || 15);
     if (r.state === "canfile") {
       h += '<div class="tile wide eta"><p class="lab">Rough timing, only if you supply an annual number</p>'
         + '<p class="sub" style="font-size:14.5px;color:var(--ink2)">Rest of World has no published quota of its own. Divide the ' + engine.fmt(r.ahead.est)
