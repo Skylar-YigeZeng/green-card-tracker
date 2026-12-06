@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and method · ROW queue</title>
+<meta name="description" content="Where the Rest of World I-485 counts come from, and what they leave out.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="./">ROW queue</a>
+    <nav aria-label="Site"><a href="./">Tools</a><a href="method.html" aria-current="page">Data and method</a><a href="about.html">About</a></nav>
+  </header>
+
+  <p class="kicker">Data and method</p>
+  <h1>Where the numbers come from</h1>
+  <div class="rule"></div>
+  <section class="prose" style="margin-top:0">
+    <p>Each category page has the short version under the chart. This is the shared rule set.</p>
+
+    <h2>Who “Rest of the World” is</h2>
+    <p>USCIS splits the employment-based I-485 inventory into mainland China, India, Mexico, the Philippines, and Rest of the World. The Visa Bulletin column that matches the last of those is “All Chargeability Areas Except Those Listed.”</p>
+    <p>Mexico and the Philippines sometimes share a cutoff with that column. They still have their own inventory sheets. A priority date born in Mexico or the Philippines does not belong in this queue.</p>
+
+    <h2>I-485 place in line</h2>
+    <ul>
+      <li><b>Source.</b> USCIS, Pending Applications for Employment-Based Preference Categories, reports as of September 3, October 5, and November 9, 2026. The workbooks are in <code>data/uscis/</code>. The page uses the Rest of the World sheet.</li>
+      <li><b>What is counted.</b> Pending I-485s, including derivatives. A family of three is three filings. The chart does not count principals only.</li>
+      <li><b>Available and Awaiting Availability are added.</b> Available means the priority date was earlier than the final action date USCIS used when it pulled that report. It does not mean a visa number is reserved.</li>
+      <li><b>Hidden cells.</b> USCIS prints D when a cell is 1 through 9. If both statuses are hidden, or one is hidden and the other is zero, the cell stays unknown and is estimated as 5, with a range of 1–9. If one status is a published count and the other is D, the published count is kept. The missing piece is at most 9, and the total is slightly low.</li>
+      <li><b>Not in the file.</b> Priority dates that have not been filed, and immigrant-visa cases at consulates. Those people use the same visa numbers. The Department of Labor’s pending PERM queue is not in this file either.</li>
+      <li><b>Order.</b> Final action dates move by priority date. After a date is current, USCIS does not approve strictly in priority-date order. Field office, background checks, and interviews all move cases around.</li>
+      <li><b>A timing guess needs a number you choose.</b> Rest of World has no statutory quota of its own. EB-1, EB-2, and EB-3 are each 28.6 percent of the worldwide employment-based limit, which is at least 140,000. Other Workers cannot exceed 10,000 worldwide. China, India, Mexico, and the Philippines draw from those same limits. Dividing “filings ahead” by an annual number you type is a scale, not a forecast.</li>
+      <li><b>EB-1 Table B.</b> Dates for Filing for All Chargeability Areas Except Those Listed. It was a real cutoff only from October 2018 through November 2019 (June 1, 2018, then September 1, 2018, then July 1, 2019). Every bulletin from December 2019 through December 2026 lists it as Current. The EB-1 page reports the first of those bulletins that covers the priority date you enter. USCIS still chooses, month by month, whether adjustment filings use that chart.</li>
+      <li><b>Bulletin.</b> December 2026 Visa Bulletin, All Chargeability Areas Except Those Listed. EB-1 final action and filing are both current. EB-2 final action is April 1, 2025, and filing is March 15, 2026. EB-3 final action is June 15, 2024, and filing is August 1, 2024. Other Workers final action is June 1, 2022, and filing is July 1, 2022. A priority date on the cutoff day itself is not earlier than the cutoff.</li>
+    </ul>
+
+    <h2>Updates</h2>
+    <p>Replace the workbooks in <code>data/uscis/</code> and run <code>python3 scripts/build_inventory.py</code>. Then update the bulletin dates in that script. The category pages read <code>assets/inventory.js</code>.</p>
+  </section>
+
+  <footer>
+    <p><a href="./">All tools</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
+  </footer>
+</main>
+</body>
+</html>

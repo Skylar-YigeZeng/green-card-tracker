@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rest of World EB-2 · I-485 queue</title>
+<meta name="description" content="Enter a priority date and see how many pending Rest of World EB-2 I-485s are ahead of you.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body data-cat="eb2">
+<main>
+  <header class="site">
+    <a class="brand" href="../">ROW queue</a>
+    <nav aria-label="Site"><a href="../">Tools</a><a href="../method.html">Data and method</a><a href="../about.html">About</a></nav>
+  </header>
+  <nav class="cats" aria-label="Category"><a href="../eb1/">EB-1</a><span aria-current="page">EB-2</span><a href="../eb3/">EB-3</a><a href="../ew/">Other</a></nav>
+  <p class="kicker">Rest of the World · EB-2 · I-485</p>
+  <h1>Where are you in the EB-2 line?</h1>
+  <div class="rule"></div>
+  <p class="lede">Enter your priority date. The count is pending I-485s in the USCIS Rest of the World inventory: every chargeability area except mainland China, India, Mexico, and the Philippines.</p>
+
+  <form id="f" onsubmit="return false">
+    <fieldset>
+      <legend>Your priority date</legend>
+      <div class="row">
+        <div class="field"><label for="y">Year</label><select id="y"></select></div>
+        <div class="field"><label for="m">Month</label><select id="m"></select></div>
+        <div class="field"><label for="d">Day, optional</label><input id="d" type="number" inputmode="numeric" min="1" max="31" placeholder="15"></div>
+      </div>
+      <p class="hint">Calculated in your browser. Nothing is uploaded or stored.</p>
+    </fieldset>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section>
+    <h2>Pending filings by priority-date month</h2>
+    <p class="note" style="margin-top:0">Rest of World EB-2, report of <span id="asof1"></span>. Select a bar to read the count.</p>
+    <div class="chartwrap">
+      <div class="chart" id="chart" role="group" aria-label="Pending I-485s by priority-date month"></div>
+      <div class="xlab" id="xlab" aria-hidden="true"></div>
+      <p class="readout num" id="readout"></p>
+    </div>
+    <details>
+      <summary>Table, three most recent USCIS reports</summary>
+      <div style="overflow-x:auto"><table id="tbl"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>How the number is built</h2>
+    <ul class="plain">
+      <li><b>This sheet is not “everyone except China.”</b> USCIS publishes Rest of the World separately from mainland China, India, Mexico, and the Philippines. If you were born in one of those four, use that country’s inventory, even when the visa bulletin date matches.</li>
+      <li><b>Source.</b> USCIS <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">Pending Applications for Employment-Based Preference Categories</a>, Rest of the World sheet, EB-2. Available and Awaiting Availability are added.</li>
+      <li><b>Only I-485s already filed.</b> An earlier priority date that has not been filed, and a case waiting at a consulate, are not in the table. Each family member who filed an I-485 is a separate count.</li>
+      <li>USCIS hides cells under 10 and marks them D. Each hidden cell is estimated as 5, with a range of 1–9. <span id="dnote"></span></li>
+      <li>“Ahead of you” is every pending I-485 with an earlier priority date. Inside your month the count is split by the day. A blank day uses the 15th.</li>
+      <li><b>Priority dates after October 2026</b> are only partly in the November 9 report, so a count there is a floor.</li>
+      <li>The cutoff is the State Department <span id="vb1"></span> Visa Bulletin for All Chargeability Areas Except Those Listed. Final action date: <span id="fad1"></span>. Dates for filing: <span id="dff1"></span>. Which chart USCIS is using this month is a separate announcement.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Public arithmetic from USCIS and the Visa Bulletin. Not legal advice, and not a prediction for an individual case.</p>
+    <p><a href="../">All tools</a> · <a href="../method.html">Data and method</a> · <a href="../privacy.html">Disclaimer and privacy</a></p>
+  </footer>
+</main>
+<script src="../assets/inventory.js"></script>
+<script src="../assets/queue.js"></script>
+</body>
+</html>
