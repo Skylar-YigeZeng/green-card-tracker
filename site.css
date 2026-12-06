@@ -193,8 +193,22 @@ footer{border-top-color:rgba(255,255,255,.28)}
 .cutoffs b{display:block;margin-top:4px;font-size:18px;line-height:1.25}
 .sheet-body{padding:18px 22px 22px}
 .sheet-body .refresh{margin-top:14px}
-.home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.home-cards>.card{
+  display:flex;flex-direction:column;height:100%;margin-top:0;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.home-cards>.card:hover,.home-cards>.card:focus-within{
+  transform:scale(1.045);z-index:2;
+  box-shadow:0 22px 44px rgba(18,48,120,.24);
+}
 .home-cards .card h2{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:26px;font-weight:600}
+.home-cards .card p{flex:1}
+.home-cards .btns{margin-top:18px}
+@media (prefers-reduced-motion:reduce){
+  .home-cards>.card{transition:none}
+  .home-cards>.card:hover,.home-cards>.card:focus-within{transform:none}
+}
 .drop{
   display:block;margin-top:12px;padding:16px;border-radius:16px;background:#f4f7fb;
   text-align:center;font-weight:700;cursor:pointer;
