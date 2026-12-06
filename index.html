@@ -11,31 +11,18 @@
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">My priority</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
   <p class="kicker">Employment-based · Visa Bulletin · USCIS inventory</p>
   <h1>Other Countries and Regions</h1>
-  <p class="lede">Priority dates for chargeability areas other than mainland China, India, Mexico, and the Philippines. One panel tracks a saved EB-2 case. The other reads the pending I-485 inventory.</p>
+  <p class="lede">Priority dates for chargeability areas other than mainland China, India, Mexico, and the Philippines. Check one priority date against the latest bulletin, or read the pending I-485 inventory.</p>
 
   <div class="home-grid">
-  <div class="card case" id="mine">
+  <div class="card case">
     <h2>My priority</h2>
-    <p><span class="badge wait" id="pd-status">Waiting for priority date</span></p>
-    <ul class="status-list">
-      <li><span>Category</span><b>EB-2 advanced degree professionals</b></li>
-      <li><span>My priority date</span><b class="num">Jun 22, 2026</b></li>
-      <li><span>Country</span><b>Other Countries and Regions</b></li>
-      <li><span>Latest bulletin</span><b class="num" id="bulletin-age">December 2026 · released Nov 27, 2026</b></li>
-    </ul>
-    <p class="lab" style="margin:16px 0 0;font-weight:800">Current dates · EB-2</p>
-    <ul class="status-list">
-      <li><span>Final Action Date (Table A)</span><b class="num">Apr 1, 2025 (unchanged)</b></li>
-      <li><span>Filing date (Table B)</span><b class="num">Mar 15, 2026 (unchanged)</b></li>
-    </ul>
-    <p class="note" id="pd-why">Jun 22, 2026 is later than Table B, so the filing chart has not reached this date. Other Countries and Regions is the Visa Bulletin column for everywhere except mainland China, India, Mexico, and the Philippines.</p>
-    <button class="refresh" id="refresh" type="button">Refresh dates</button>
-    <p class="note" id="refresh-note" role="status"></p>
+    <p>Choose a category, a priority date, and a country. The checker compares that date with Table A and Table B, and Refresh re-reads the USCIS filing chart.</p>
+    <div class="btns"><a href="priority.html">Open the checker</a></div>
   </div>
 
   <div class="stack">
@@ -69,7 +56,7 @@
     <h2>What is counted</h2>
     <ul>
       <li><b>Pending I-485 filings</b> already at USCIS, from the Rest of the World sheet of the employment-based inventory.</li>
-      <li><b>Visa Bulletin cutoffs</b> for Table A and Table B. A saved case is compared with those dates in the browser.</li>
+      <li><b>Visa Bulletin cutoffs</b> for Table A and Table B. The priority tab compares a date you choose with those cutoffs.</li>
       <li><b>Not included:</b> Department of Labor PERM timing, employer filing history, approval-rate samples, and consular issuance. People who have not filed an I-485 are not in the inventory.</li>
     </ul>
     <p class="note">Sources and the limits of the arithmetic are on the <a href="method.html">data and method</a> page.</p>
@@ -80,32 +67,5 @@
     <p><a href="method.html">Data and method</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
   </footer>
 </main>
-<script>
-const BULLETIN_RELEASED = "2026-11-27";
-const age = document.getElementById("bulletin-age");
-const note = document.getElementById("refresh-note");
-const button = document.getElementById("refresh");
-function daysSinceRelease() {
-  const released = new Date(BULLETIN_RELEASED + "T00:00:00");
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.max(0, Math.round((today - released) / 86400000));
-}
-function ageText() {
-  const n = daysSinceRelease();
-  const days = n === 1 ? "1 day ago" : n + " days ago";
-  return "December 2026 · released Nov 27, 2026, " + days;
-}
-age.textContent = ageText();
-button.addEventListener("click", () => {
-  button.disabled = true;
-  note.textContent = "Refreshing the Visa Bulletin…";
-  window.setTimeout(() => {
-    age.textContent = ageText();
-    note.textContent = "Still the December 2026 Visa Bulletin. Table A stays Apr 1, 2025. Table B stays Mar 15, 2026. Both unchanged.";
-    button.disabled = false;
-  }, 900);
-});
-</script>
 </body>
 </html>

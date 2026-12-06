@@ -11,7 +11,7 @@
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./">Tools</a><a href="method.html" aria-current="page">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./">Tools</a><a href="priority.html">My priority</a><a href="method.html" aria-current="page">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
   <p class="kicker">Data and method</p>
@@ -35,6 +35,9 @@
       <li><b>A timing guess needs a number you choose.</b> Rest of World has no statutory quota of its own. EB-1, EB-2, and EB-3 are each 28.6 percent of the worldwide employment-based limit, which is at least 140,000. Other Workers cannot exceed 10,000 worldwide. China, India, Mexico, and the Philippines draw from those same limits. Dividing “filings ahead” by an annual number you type is a scale, not a forecast.</li>
       <li><b>Bulletin, December 2026, unchanged from November.</b> Table A is the final action date. Table B is Dates for Filing. EB-1 Table A and Table B are both Current for Rest of World, Mexico, and the Philippines. EB-2 Table B is still March 15, 2026 for those three, against a Table A date of April 1, 2025. EB-3 final action is June 15, 2024, and filing is August 1, 2024, shared by Rest of World and Mexico. Other Workers final action is June 1, 2022, and filing is July 1, 2022. A priority date on the cutoff day itself is not earlier than the cutoff. The pending-application count is the Rest of World sheet only, even where Mexico or the Philippines share the cutoff.</li>
     </ul>
+
+    <h2>Priority check</h2>
+    <p>The priority tab compares one date with Table A and Table B for EB-1, EB-2, EB-3, and Other Workers, across the five Visa Bulletin columns. A date on the cutoff day is not earlier than the cutoff. Refresh re-reads the USCIS filing-charts page and the employment chart it designates, then compares that table with the previous month’s USCIS chart. For December 2026 that chart is Dates for Filing, so Refresh updates Table B. Table A remains the Visa Bulletin final action date unless the USCIS page reprints it.</p>
 
     <h2>Updates</h2>
     <p>Replace the workbooks in <code>data/uscis/</code> and run <code>python3 scripts/build_inventory.py</code>. Then update the bulletin dates in that script. The category pages read <code>assets/inventory.js</code>.</p>

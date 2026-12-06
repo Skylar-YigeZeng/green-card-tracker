@@ -71,7 +71,7 @@ legend{font-weight:700;padding:0;margin-bottom:10px;font-size:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:4px;flex:1 1 90px;min-width:0}
 .field label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);font-weight:700}
-select,input[type=number]{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:2px;
+select,input[type=number],input[type=date]{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:2px;
   background:var(--bg);color:var(--ink);width:100%;min-height:46px}
 .hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
 .badge{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
