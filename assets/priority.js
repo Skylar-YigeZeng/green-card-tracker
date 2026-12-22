@@ -414,7 +414,8 @@
       button.disabled = true;
       note.textContent = "Checking the USCIS filing chart…";
       try {
-        state = root.OpenDatesLive ? await root.OpenDatesLive.bulletin(true) : await refresh(state);
+        const live = (typeof globalThis !== "undefined" ? globalThis : window).OpenDatesLive;
+        state = live ? await live.bulletin(true) : await refresh(state);
         note.textContent = "Rechecked the USCIS filing chart for " + state.month + ".";
       } catch (err) {
         note.textContent = "The live USCIS read failed. Showing the dates saved with this page. " + (err && err.message ? err.message : "");
