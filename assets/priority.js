@@ -33,19 +33,32 @@
     mexico: "Mexico",
     philippines: "Philippines"
   };
-  const RELEASED = { "December 2026": "2026-11-27" };
+  const RELEASED = { "December 2026": "2026-11-27", "January 2027": "2026-12-22" };
+  const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  const ROW = {
+  const DEC_A = {
     eb1: ["C", "2023-08-01", "2023-02-01", "C", "C"],
     eb2: ["2025-04-01", "2021-10-01", "2013-11-01", "2025-04-01", "2025-04-01"],
     eb3: ["2024-06-15", "2022-01-22", "2014-01-22", "2024-06-15", "2023-08-15"],
     ew: ["2022-06-01", "2019-10-01", "2014-01-22", "2022-06-01", "2022-01-01"]
   };
-  const FILING = {
+  const DEC_B = {
     eb1: ["C", "2024-07-01", "2024-07-01", "C", "C"],
     eb2: ["2026-03-15", "2023-01-01", "2015-01-15", "2026-03-15", "2026-03-15"],
     eb3: ["2024-08-01", "2024-04-01", "2015-01-15", "2024-08-01", "2024-01-01"],
     ew: ["2022-07-01", "2020-10-01", "2015-01-15", "2022-07-01", "2022-06-01"]
+  };
+  const JAN_A = {
+    eb1: ["C", "2023-10-01", "2023-06-01", "C", "C"],
+    eb2: ["2026-01-01", "2022-04-01", "2014-03-01", "2026-01-01", "2026-01-01"],
+    eb3: ["2024-08-15", "2023-06-22", "2014-05-22", "2024-08-15", "2023-11-15"],
+    ew: ["2022-06-01", "2019-10-01", "2014-05-22", "2022-06-01", "2022-01-01"]
+  };
+  const JAN_B = {
+    eb1: ["C", "2024-07-01", "2024-07-01", "C", "C"],
+    eb2: ["2026-08-15", "2023-01-01", "2015-01-15", "2026-08-15", "2026-08-15"],
+    eb3: ["2024-11-01", "2024-04-01", "2015-01-15", "2024-11-01", "2024-01-01"],
+    ew: ["2022-09-01", "2020-10-01", "2015-01-15", "2022-09-01", "2022-06-01"]
   };
 
   function clone(rows) {
@@ -59,15 +72,17 @@
 
   function seed() {
     return {
-      month: "December 2026",
-      released: "2026-11-27",
+      month: "January 2027",
+      released: "2026-12-22",
       chart: "B",
-      page: "https://www.uscis.gov/green-card/green-card-processes-and-procedures/visa-availability-priority-dates/when-to-file-your-adjustment-of-status-application-for-family-sponsored-or-employment-based-131",
+      uscisMonth: "December 2026",
+      uscisChart: "B",
+      page: CHARTS,
       charts: CHARTS,
-      bulletin: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",
-      live: false,
-      A: { rows: clone(ROW), previous: clone(ROW), live: false },
-      B: { rows: clone(FILING), previous: clone(FILING), live: true }
+      bulletin: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html",
+      live: true,
+      A: { rows: clone(JAN_A), previous: clone(DEC_A), live: true },
+      B: { rows: clone(JAN_B), previous: clone(DEC_B), live: true }
     };
   }
 
@@ -111,6 +126,14 @@
       if (rows.eb1 && rows.eb2 && rows.eb3 && rows.ew) out[kind] = rows;
     }
     return out;
+  }
+
+  function monthValue(name) {
+    const match = String(name || "").match(/^([A-Za-z]+)\s+(20\d\d)$/);
+    if (!match) return 0;
+    const index = MONTH_NAMES.findIndex(function (item) { return item.toLowerCase() === match[1].toLowerCase(); });
+    if (index < 0) return 0;
+    return Number(match[2]) * 12 + index;
   }
 
   function previousMonthName(month) {
@@ -249,6 +272,12 @@
     };
     const indexMd = await readPublic(CHARTS);
     const index = parseChartsIndex(indexMd);
+    if (monthValue(index.month) < monthValue(state.month)) {
+      next.live = true;
+      next.uscisMonth = index.month;
+      next.uscisChart = index.chart;
+      return next;
+    }
     const currentMd = await readPublic(index.page);
     const current = parseEmploymentTables(currentMd);
     let prior = null;
@@ -260,6 +289,8 @@
       }
     }
     next.month = index.month || current.month || next.month;
+    next.uscisMonth = index.month;
+    next.uscisChart = index.chart;
     next.released = RELEASED[next.month] || null;
     next.chart = index.chart;
     next.page = index.page;
@@ -362,9 +393,14 @@
       tableA.textContent = cat && place ? withMove(a, prevCell(state.A, cat, place)) : "—";
       tableB.textContent = cat && place ? withMove(b, prevCell(state.B, cat, place)) : "—";
       const bits = [];
-      bits.push("USCIS designated " + (state.chart === "A" ? "Final Action Dates" : "Dates for Filing") + " for employment-based adjustment in " + state.month + ".");
-      if (state.B.live) bits.push("Table B was read from the USCIS chart.");
-      if (!state.A.live) bits.push("Table A is the Visa Bulletin final action date. This month’s USCIS filing page does not reprint it.");
+      if (state.uscisMonth && state.uscisMonth !== state.month) {
+        bits.push("These dates are the " + state.month + " Visa Bulletin, posted " + formatDate(state.released) + ".");
+        bits.push("USCIS has not designated the " + state.month + " filing chart yet. It still lists " + state.uscisMonth + ", " + (state.uscisChart === "A" ? "Final Action Dates" : "Dates for Filing") + ".");
+      } else {
+        bits.push("USCIS designated " + (state.chart === "A" ? "Final Action Dates" : "Dates for Filing") + " for employment-based adjustment in " + state.month + ".");
+        if (state.B.live) bits.push("Table B was read from the USCIS chart.");
+        if (!state.A.live) bits.push("Table A is the Visa Bulletin final action date. This month’s USCIS filing page does not reprint it.");
+      }
       source.innerHTML = bits.join(" ") + " <a href=\"" + state.page + "\">USCIS chart</a> · <a href=\"" + state.charts + "\">Which chart to use</a> · <a href=\"" + state.bulletin + "\">Visa Bulletin</a>.";
     }
 

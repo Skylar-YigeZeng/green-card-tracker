@@ -41,36 +41,36 @@ CAT_META = {
     "eb3": ("EB-3", "eb3", "Skilled workers and professionals. Other Workers is a separate line."),
     "ew": ("EB-3 Other Workers", "ew", "The unskilled-worker subcategory. It has its own cutoff, separate from EB-3."),
 }
-# December 2026 Table A, then Table B. None means Current.
+# January 2027 Table A, then Table B. None means Current.
 CUTOFFS = {
     "row": {
         "eb1": (None, None),
-        "eb2": ([2025, 4, 1], [2026, 3, 15]),
-        "eb3": ([2024, 6, 15], [2024, 8, 1]),
-        "ew": ([2022, 6, 1], [2022, 7, 1]),
+        "eb2": ([2026, 1, 1], [2026, 8, 15]),
+        "eb3": ([2024, 8, 15], [2024, 11, 1]),
+        "ew": ([2022, 6, 1], [2022, 9, 1]),
     },
     "china": {
-        "eb1": ([2023, 8, 1], [2024, 7, 1]),
-        "eb2": ([2021, 10, 1], [2023, 1, 1]),
-        "eb3": ([2022, 1, 22], [2024, 4, 1]),
+        "eb1": ([2023, 10, 1], [2024, 7, 1]),
+        "eb2": ([2022, 4, 1], [2023, 1, 1]),
+        "eb3": ([2023, 6, 22], [2024, 4, 1]),
         "ew": ([2019, 10, 1], [2020, 10, 1]),
     },
     "india": {
-        "eb1": ([2023, 2, 1], [2024, 7, 1]),
-        "eb2": ([2013, 11, 1], [2015, 1, 15]),
-        "eb3": ([2014, 1, 22], [2015, 1, 15]),
-        "ew": ([2014, 1, 22], [2015, 1, 15]),
+        "eb1": ([2023, 6, 1], [2024, 7, 1]),
+        "eb2": ([2014, 3, 1], [2015, 1, 15]),
+        "eb3": ([2014, 5, 22], [2015, 1, 15]),
+        "ew": ([2014, 5, 22], [2015, 1, 15]),
     },
     "mexico": {
         "eb1": (None, None),
-        "eb2": ([2025, 4, 1], [2026, 3, 15]),
-        "eb3": ([2024, 6, 15], [2024, 8, 1]),
-        "ew": ([2022, 6, 1], [2022, 7, 1]),
+        "eb2": ([2026, 1, 1], [2026, 8, 15]),
+        "eb3": ([2024, 8, 15], [2024, 11, 1]),
+        "ew": ([2022, 6, 1], [2022, 9, 1]),
     },
     "philippines": {
         "eb1": (None, None),
-        "eb2": ([2025, 4, 1], [2026, 3, 15]),
-        "eb3": ([2023, 8, 15], [2024, 1, 1]),
+        "eb2": ([2026, 1, 1], [2026, 8, 15]),
+        "eb3": ([2023, 11, 15], [2024, 1, 1]),
         "ew": ([2022, 1, 1], [2022, 6, 1]),
     },
 }
@@ -259,8 +259,8 @@ def main() -> None:
         lines.append(f'    id: "{area_id}",')
         lines.append(f'    chargeability: {label!r},')
         lines.append("    bulletin: {")
-        lines.append('      label: "December 2026",')
-        lines.append('      url: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",')
+        lines.append('      label: "January 2027",')
+        lines.append('      url: "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-january-2027.html",')
         lines.append('      filingChart: "Dates for Filing"')
         lines.append("    },")
         lines.append("    categories: {")

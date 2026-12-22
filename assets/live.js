@@ -192,15 +192,15 @@
 
   async function bulletin(force) {
     if (!root.OpenDates) throw new Error("The bulletin reader is not loaded.");
-    const cached = !force && cacheGet("opendates-bulletin");
+      const cached = !force && cacheGet("opendates-bulletin-jan2027");
     if (cached) return cached.state;
     const state = await root.OpenDates.refresh(root.OpenDates.seed());
-    cacheSet("opendates-bulletin", { at: Date.now(), state: state });
+    cacheSet("opendates-bulletin-jan2027", { at: Date.now(), state: state });
     return state;
   }
 
   async function workbooks(force) {
-    const cached = !force && cacheGet("opendates-inventory");
+    const cached = !force && cacheGet("opendates-inventory-jan2027");
     if (cached) return cached.books;
     const library = await readPublic(LIBRARY);
     const urls = discover(library);
@@ -211,7 +211,7 @@
       const file = url.slice(url.lastIndexOf("/") + 1);
       books.push(parseWorkbook(await readPublic(url), file));
     }
-    cacheSet("opendates-inventory", { at: Date.now(), books: books });
+    cacheSet("opendates-inventory-jan2027", { at: Date.now(), books: books });
     return books;
   }
 
