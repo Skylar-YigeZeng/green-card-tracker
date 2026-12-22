@@ -171,8 +171,6 @@
       "hero-title": "Do not mail this list",
       "hero-body": "USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.",
       "links": "USCIS initial-evidence checklist",
-      "req": "Requirements",
-      "instr": "Instructions",
       "clear": "Clear checks",
       "using-empty": "Nothing is selected on the first page yet.",
       "using-from": "From the first page: ",
@@ -226,8 +224,6 @@
       "hero-title": "請勿寄出這份清單",
       "hero-body": "USCIS 說明這份清單只供準備使用，不能取代表格說明。除非說明要求正本，否則寄影本。",
       "links": "USCIS 初次證明清單",
-      "req": "要求",
-      "instr": "說明",
       "clear": "清除勾選",
       "using-empty": "首頁尚未選擇。",
       "using-from": "來自首頁：",
@@ -344,12 +340,12 @@
       req.href = form[1];
       req.target = "_blank";
       req.rel = "noopener";
-      req.textContent = text("req");
+      req.textContent = "Requirements";
       const instr = document.createElement("a");
       instr.href = form[2];
       instr.target = "_blank";
       instr.rel = "noopener";
-      instr.textContent = text("instr");
+      instr.textContent = "Instructions";
       bit.appendChild(name);
       bit.appendChild(req);
       bit.appendChild(instr);
