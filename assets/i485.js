@@ -102,32 +102,17 @@
   }
 
   const LINKS = {
-    edition: [formLink("I-485", "i-485")],
-    fee: [formLink("I-485", "i-485")],
-    address: [formLink("I-485", "i-485")],
-    photos: [formLink("I-485", "i-485")],
-    id: [formLink("I-485", "i-485")],
-    birth: [formLink("I-485", "i-485")],
-    entry: [formLink("I-485", "i-485")],
-    status: [formLink("I-485", "i-485")],
     j: [formLink("Supplement J", "i-485supj")],
-    intent: [formLink("I-485", "i-485")],
     medical: [formLink("I-693", "i-693")],
     i864: [formLink("I-864", "i-864"), formLink("I-864EZ", "i-864ez")],
-    police: [formLink("I-485", "i-485")],
     waivers: [formLink("I-601", "i-601"), formLink("I-212", "i-212"), formLink("I-612", "i-612"), formLink("I-508", "i-508"), formLink("I-566", "i-566"), formLink("Supplement A", "i-485supa")],
-    "deriv-own": [formLink("I-485", "i-485")],
-    relationship: [formLink("I-485", "i-485")],
-    prior: [formLink("I-485", "i-485")],
-    "principal-category": [formLink("I-485", "i-485")],
-    "principal-485": [formLink("I-485", "i-485")],
     i765: [formLink("I-765", "i-765")],
     i131: [formLink("I-131", "i-131")]
   };
 
   function addLinks(li, id) {
-    const forms = (LINKS[id] || []).filter(function (form) { return form[0] !== "I-485"; });
-    if (!forms.length) return;
+    const forms = LINKS[id];
+    if (!forms) return;
     const row = document.createElement("div");
     row.className = "form-links";
     forms.forEach(function (form) {
