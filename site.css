@@ -256,3 +256,7 @@ html[lang="zh-Hant"] body{font-family:"PingFang TC","Noto Sans TC","Avenir Next"
 .check-list small{display:block;margin-top:2px;color:#6b7890;font-size:13px;font-weight:500}
 .check-list input:checked + span{color:#3d4b63}
 .check-list li:has(input:checked){background:#f4f7fb}
+.form-links{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0 2px 12px 30px}
+.form-links span{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.form-links b{color:#172033}
+.form-links a{font-weight:700}

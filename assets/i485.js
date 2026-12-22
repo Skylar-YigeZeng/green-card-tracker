@@ -171,6 +171,8 @@
       "hero-title": "Do not mail this list",
       "hero-body": "USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.",
       "links": "USCIS initial-evidence checklist",
+      "req": "Requirements",
+      "instr": "Instructions",
       "clear": "Clear checks",
       "using-empty": "Nothing is selected on the first page yet.",
       "using-from": "From the first page: ",
@@ -224,6 +226,8 @@
       "hero-title": "請勿寄出這份清單",
       "hero-body": "USCIS 說明這份清單只供準備使用，不能取代表格說明。除非說明要求正本，否則寄影本。",
       "links": "USCIS 初次證明清單",
+      "req": "要求",
+      "instr": "說明",
       "clear": "清除勾選",
       "using-empty": "首頁尚未選擇。",
       "using-from": "來自首頁：",
@@ -298,6 +302,62 @@
     node.textContent = text("using-from") + bits.join(" · ") + (lang === "zh-Hant" ? "。" : ".") + status;
   }
 
+  function formLink(name, slug) {
+    return [name, "https://www.uscis.gov/" + slug, "https://www.uscis.gov/sites/default/files/document/forms/" + slug + "instr.pdf"];
+  }
+
+  const LINKS = {
+    edition: [formLink("I-485", "i-485")],
+    fee: [formLink("I-485", "i-485")],
+    address: [formLink("I-485", "i-485")],
+    photos: [formLink("I-485", "i-485")],
+    id: [formLink("I-485", "i-485")],
+    birth: [formLink("I-485", "i-485")],
+    entry: [formLink("I-485", "i-485")],
+    i140: [formLink("I-140", "i-140")],
+    status: [formLink("I-485", "i-485")],
+    j: [formLink("Supplement J", "i-485supj")],
+    intent: [formLink("I-485", "i-485")],
+    medical: [formLink("I-693", "i-693")],
+    i864: [formLink("I-864", "i-864"), formLink("I-864EZ", "i-864ez")],
+    police: [formLink("I-485", "i-485")],
+    waivers: [formLink("I-601", "i-601"), formLink("I-212", "i-212"), formLink("I-612", "i-612"), formLink("I-508", "i-508"), formLink("I-566", "i-566"), formLink("Supplement A", "i-485supa")],
+    "deriv-own": [formLink("I-485", "i-485")],
+    relationship: [formLink("I-485", "i-485")],
+    prior: [formLink("I-485", "i-485")],
+    "principal-category": [formLink("I-485", "i-485")],
+    "principal-485": [formLink("I-485", "i-485")],
+    i765: [formLink("I-765", "i-765")],
+    i131: [formLink("I-131", "i-131")]
+  };
+
+  function addLinks(li, id) {
+    const forms = LINKS[id];
+    if (!forms) return;
+    const row = document.createElement("div");
+    row.className = "form-links";
+    forms.forEach(function (form) {
+      const bit = document.createElement("span");
+      const name = document.createElement("b");
+      name.textContent = form[0];
+      const req = document.createElement("a");
+      req.href = form[1];
+      req.target = "_blank";
+      req.rel = "noopener";
+      req.textContent = text("req");
+      const instr = document.createElement("a");
+      instr.href = form[2];
+      instr.target = "_blank";
+      instr.rel = "noopener";
+      instr.textContent = text("instr");
+      bit.appendChild(name);
+      bit.appendChild(req);
+      bit.appendChild(instr);
+      row.appendChild(bit);
+    });
+    li.appendChild(row);
+  }
+
   function renderLists() {
     const box = document.getElementById("checks");
     if (!box) return;
@@ -336,6 +396,7 @@
         label.appendChild(input);
         label.appendChild(span);
         li.appendChild(label);
+        addLinks(li, item[0]);
         list.appendChild(li);
       });
       pad.appendChild(list);
