@@ -27,10 +27,9 @@
           ["id", "Copy of a government-issued photo identity document", ""],
           ["birth", "Copy of the birth certificate", "If it is unavailable or does not exist, use other evidence of birth and proof of that fact. Add a full English translation and a translator’s certification when the document is not in English."],
           ["entry", "Proof of inspection and admission, or inspection and parole", "Unless the filing is under INA 245(i). Examples are in the form instructions."],
-          ["i140", "I-140 approval or receipt, or the I-140 filed with this I-485", "A copy of Form I-797 for the immigrant petition, unless Form I-485 is filed together with Form I-140."],
           ["status", "Evidence of continuous lawful status since arrival, or of a 245(k) exemption", "Employment-based applicants submit one or the other. The form instructions describe what counts."],
-          ["j", "Supplement J, if a job offer is required", "Confirmation of a valid job offer, or a request for portability under INA 204(j). Not required at filing when the I-140 is filed together with the I-485 or is still pending."],
-          ["intent", "Signed statement of intent to work in the I-140 field, if a self-petitioner", "Only for a self-petitioner."],
+          ["j", "Supplement J, if a job offer is required", "Confirmation of a valid job offer, or a request for portability under INA 204(j)."],
+          ["intent", "Signed statement of intent to work in the occupational field, if a self-petitioner", "Only for a self-petitioner."],
           ["medical", "Form I-693 medical examination, or a partial I-693 if that is what applies", "USCIS says a required I-693 must be submitted with Form I-485, or the application may be rejected."],
           ["i864", "Form I-864 or I-864EZ, if required", "Many employment-based applicants do not file an affidavit of support. Use it only when the instructions require it."],
           ["police", "Certified police and court records, if there were charges, arrests, or convictions", "All of them, regardless of the final disposition."],
@@ -110,7 +109,6 @@
     id: [formLink("I-485", "i-485")],
     birth: [formLink("I-485", "i-485")],
     entry: [formLink("I-485", "i-485")],
-    i140: [formLink("I-140", "i-140")],
     status: [formLink("I-485", "i-485")],
     j: [formLink("Supplement J", "i-485supj")],
     intent: [formLink("I-485", "i-485")],
@@ -128,8 +126,8 @@
   };
 
   function addLinks(li, id) {
-    const forms = LINKS[id];
-    if (!forms) return;
+    const forms = (LINKS[id] || []).filter(function (form) { return form[0] !== "I-485"; });
+    if (!forms.length) return;
     const row = document.createElement("div");
     row.className = "form-links";
     forms.forEach(function (form) {

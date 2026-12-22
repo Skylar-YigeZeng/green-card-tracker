@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
 <meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory open with that same choice.">
-<link rel="stylesheet" href="site.css?v=15">
+<link rel="stylesheet" href="site.css?v=16">
 </head>
 <body>
 <main>
@@ -16,7 +16,7 @@
 
   <p class="kicker" data-i18n="page-kicker">Employment-based tools</p>
   <h1 data-i18n="page-title">Priority date</h1>
-  <p class="lede" data-i18n="page-lede">Choose the category, priority date, and country here. The checker, the case page, the I-485 checklist, and the pending inventory open with this same choice.</p>
+  <p class="lede" data-i18n="page-lede">Choose the category, priority date, and country here. The checker, the case page, and the pending inventory open with this same choice.</p>
 
   <form class="sheet" id="home-choice">
     <div class="sheet-pad">
@@ -55,11 +55,6 @@
       <div class="btns"><a id="case-link" href="case.html" data-i18n="card-case-a">Read a case</a></div>
     </article>
     <article class="tool">
-      <h2 data-i18n="card-file-h">I-485 checklist</h2>
-      <p data-i18n="card-file-p">A packing list for an employment-based adjustment filing. Checks stay in this browser.</p>
-      <div class="btns"><a id="i485-link" href="#i485" data-i18n="card-file-a">Open the checklist</a></div>
-    </article>
-    <article class="tool">
       <h2 data-i18n="card-inv-h">Pending inventory</h2>
       <p data-i18n="card-inv-p">Pending I-485s for this category and country, with this priority date already filled in.</p>
       <div class="btns"><a id="inv-link" href="#home-choice">Choose a category</a></div>
@@ -78,7 +73,7 @@
         <p data-i18n="hero-body">USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.</p>
       </div>
       <div class="sheet-body">
-        <p class="note"><a href="https://www.uscis.gov/forms/filing-guidance/checklist-of-required-initial-evidence-for-form-i-485-for-informational-purposes-only" data-i18n="links">USCIS initial-evidence checklist</a> · <a href="https://www.uscis.gov/i-485">Form I-485</a> · <a href="https://www.uscis.gov/i-693">Form I-693</a></p>
+        <p class="note form-links" style="padding:0"><span><b>I-485</b> <a href="https://www.uscis.gov/i-485" target="_blank" rel="noopener">Requirements</a> <a href="https://www.uscis.gov/sites/default/files/document/forms/i-485instr.pdf" target="_blank" rel="noopener">Instructions</a></span></p>
         <button class="refresh" id="clear-checks" type="button" data-i18n="clear">Clear checks</button>
       </div>
     </article>
@@ -91,7 +86,7 @@
   </footer>
 </main>
 <script src="assets/priority.js?v=15"></script>
-<script src="assets/i485.js?v=7"></script>
+<script src="assets/i485.js?v=8"></script>
 <script>
 (function () {
   const form = document.getElementById("home-choice");
@@ -100,7 +95,6 @@
   const inv = document.getElementById("inv-link");
   const checkLink = document.getElementById("check-link");
   const caseLink = document.getElementById("case-link");
-  const fileLink = document.getElementById("i485-link");
   const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
   const places = {
     row: "Other Countries and Regions",
@@ -144,7 +138,6 @@
     const query = params.toString() ? "?" + params.toString() : "";
     checkLink.href = "priority.html" + query;
     caseLink.href = "case.html" + query;
-    fileLink.href = "#i485";
     if (paths[category]) {
       inv.href = paths[category] + query;
       inv.textContent = "Open " + names[category] + " inventory";
@@ -157,7 +150,7 @@
     if (pd.value) bits.push(showDate(pd.value));
     if (places[country]) bits.push(places[country]);
     line.textContent = bits.length
-      ? bits.join(" · ") + ". The checker, case status, checklist, and inventory use this."
+      ? bits.join(" · ") + ". The checker, case status, and inventory use this."
       : "Nothing is selected yet.";
     window.OpenDatesPack.refreshChoice();
   }
