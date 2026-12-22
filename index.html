@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
 <meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory open with that same choice.">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 </head>
 <body>
 <main>
@@ -13,10 +13,6 @@
     <a class="brand" href="./">Open Dates</a>
     <nav aria-label="Site"><a href="./" aria-current="page" data-i18n="nav-tools">Tools</a><a href="priority.html" data-i18n="nav-check">Check a date</a><a href="case.html" data-i18n="nav-case">Case status</a><a href="#i485">I-485</a><a href="method.html" data-i18n="nav-method">Data and method</a><a href="about.html" data-i18n="nav-about">About</a></nav>
   </header>
-  <div class="langbar">
-    <span data-i18n="lang-label">Language</span>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">English</button><button type="button" data-set-lang="zh-Hant">繁體中文</button></div>
-  </div>
 
   <p class="kicker" data-i18n="page-kicker">Employment-based tools</p>
   <h1 data-i18n="page-title">Priority date</h1>
@@ -95,7 +91,7 @@
   </footer>
 </main>
 <script src="assets/priority.js?v=15"></script>
-<script src="assets/i485.js?v=6"></script>
+<script src="assets/i485.js?v=7"></script>
 <script>
 (function () {
   const form = document.getElementById("home-choice");
@@ -105,13 +101,13 @@
   const checkLink = document.getElementById("check-link");
   const caseLink = document.getElementById("case-link");
   const fileLink = document.getElementById("i485-link");
-  const names = {
-    en: { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" },
-    "zh-Hant": { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "其他勞工" }
-  };
+  const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
   const places = {
-    en: { row: "Other Countries and Regions", china: "China-mainland born", india: "India", mexico: "Mexico", philippines: "Philippines" },
-    "zh-Hant": { row: "其他國家與地區", china: "中國大陸出生", india: "印度", mexico: "墨西哥", philippines: "菲律賓" }
+    row: "Other Countries and Regions",
+    china: "China-mainland born",
+    india: "India",
+    mexico: "Mexico",
+    philippines: "Philippines"
   };
   const paths = { eb1: "eb1/", eb2: "eb2/", eb3: "eb3/", ew: "ew/" };
   function picked(name) {
@@ -125,11 +121,11 @@
   }
   try {
     const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-    if (saved && names.en[saved.category]) {
+    if (saved && names[saved.category]) {
       const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
       if (cat) cat.checked = true;
     }
-    if (saved && places.en[saved.country]) {
+    if (saved && places[saved.country]) {
       const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
       if (place) place.checked = true;
     }
@@ -146,27 +142,24 @@
     if (country) params.set("country", country);
     if (pd.value) params.set("pd", pd.value);
     const query = params.toString() ? "?" + params.toString() : "";
-    const pack = window.OpenDatesPack;
-    const speech = pack.lang();
     checkLink.href = "priority.html" + query;
     caseLink.href = "case.html" + query;
     fileLink.href = "#i485";
     if (paths[category]) {
       inv.href = paths[category] + query;
-      inv.textContent = pack.text("card-inv-open").replace("{name}", names[speech][category]);
+      inv.textContent = "Open " + names[category] + " inventory";
     } else {
       inv.href = "#home-choice";
-      inv.textContent = pack.text("card-inv-empty");
+      inv.textContent = "Choose a category";
     }
     const bits = [];
-    if (names[speech][category]) bits.push(names[speech][category]);
-    if (pd.value) bits.push(pack.showDate(pd.value));
-    if (places[speech][country]) bits.push(places[speech][country]);
+    if (names[category]) bits.push(names[category]);
+    if (pd.value) bits.push(showDate(pd.value));
+    if (places[country]) bits.push(places[country]);
     line.textContent = bits.length
-      ? bits.join(" · ") + "。" + pack.text("choice-tail")
-      : pack.text("choice-empty");
-    if (speech === "en" && bits.length) line.textContent = bits.join(" · ") + ". " + pack.text("choice-tail");
-    pack.refreshChoice();
+      ? bits.join(" · ") + ". The checker, case status, checklist, and inventory use this."
+      : "Nothing is selected yet.";
+    window.OpenDatesPack.refreshChoice();
   }
   form.addEventListener("change", save);
   pd.addEventListener("input", save);

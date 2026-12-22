@@ -241,12 +241,6 @@ textarea.json{
 .sheet-hero .kicker,.sheet-hero h2,.sheet-hero p{color:#fff}
 .sheet-hero .kicker{color:rgba(255,255,255,.8)}
 a.refresh{background:#111827;color:#f7f4ee}
-html[lang="zh-Hant"] body{font-family:"PingFang TC","Noto Sans TC","Avenir Next","Segoe UI",sans-serif}
-.langbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:10px 14px;background:#f4f7fb;border:1px solid #e6ebf2;border-radius:16px}
-.langbar > span{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6b7890}
-.lang{display:flex;gap:6px}
-.lang button{border:1px solid #d5deea;border-radius:999px;background:#fff;color:#172033;font:700 14px/1 "PingFang TC","Avenir Next",sans-serif;padding:8px 14px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827}
 .check-list{list-style:none;margin:8px 0 0;padding:0}
 .check-list li{border-top:1px solid #e6ebf2}
 .check-list label{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;cursor:pointer}
