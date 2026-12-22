@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
 <meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory open with that same choice.">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 </head>
 <body>
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="i485.html">I-485</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
   </header>
 
   <p class="kicker">Employment-based tools</p>
   <h1>Priority date</h1>
-  <p class="lede">Choose the category, priority date, and country here. The checker, the case page, and the pending inventory open with this same choice.</p>
+  <p class="lede">Choose the category, priority date, and country here. The checker, the case page, the I-485 checklist, and the pending inventory open with this same choice.</p>
 
   <form class="sheet" id="home-choice">
     <div class="sheet-pad">
@@ -55,6 +55,11 @@
       <div class="btns"><a id="case-link" href="case.html">Read a case</a></div>
     </article>
     <article class="tool">
+      <h2>I-485 checklist</h2>
+      <p>A packing list for an employment-based adjustment filing. Checks stay in this browser.</p>
+      <div class="btns"><a id="i485-link" href="i485.html">Open the checklist</a></div>
+    </article>
+    <article class="tool">
       <h2>Pending inventory</h2>
       <p>Pending I-485s for this category and country, with this priority date already filled in.</p>
       <div class="btns"><a id="inv-link" href="#home-choice">Choose a category</a></div>
@@ -74,6 +79,7 @@
   const inv = document.getElementById("inv-link");
   const checkLink = document.getElementById("check-link");
   const caseLink = document.getElementById("case-link");
+  const fileLink = document.getElementById("i485-link");
   const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
   const places = {
     row: "Other Countries and Regions",
@@ -117,6 +123,7 @@
     const query = params.toString() ? "?" + params.toString() : "";
     checkLink.href = "priority.html" + query;
     caseLink.href = "case.html" + query;
+    fileLink.href = "i485.html" + query;
     if (paths[category]) {
       inv.href = paths[category] + query;
       inv.textContent = "Open " + names[category] + " inventory";
@@ -129,7 +136,7 @@
     if (pd.value) bits.push(showDate(pd.value));
     if (places[country]) bits.push(places[country]);
     line.textContent = bits.length
-      ? bits.join(" · ") + ". The checker, case status, and inventory use this."
+      ? bits.join(" · ") + ". The checker, case status, checklist, and inventory use this."
       : "Nothing is selected yet.";
   }
   form.addEventListener("change", save);
