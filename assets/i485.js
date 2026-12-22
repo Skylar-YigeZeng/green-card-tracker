@@ -128,6 +128,7 @@
   };
   const UI = {
     en: {
+      "lang-label": "Language",
       "page-kicker": "Employment-based tools",
       "page-title": "Priority date",
       "page-lede": "Choose the category, priority date, and country here. The checker, the case page, the I-485 checklist, and the pending inventory open with this same choice.",
@@ -180,6 +181,7 @@
       count: function (n, total) { return n + " of " + total + " checked"; }
     },
     "zh-Hant": {
+      "lang-label": "語言",
       "page-kicker": "職業移民工具",
       "page-title": "優先日",
       "page-lede": "在這裡選擇類別、優先日和國家。查日期、案件狀態、I-485 清單和待審庫存都會用同一個選擇。",
