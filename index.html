@@ -5,39 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Dates · Employment-based priority dates</title>
 <meta name="description" content="Choose a category, priority date, and country once. The checker, case status, and inventory open with that same choice.">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./" aria-current="page">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="i485.html">I-485</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./" aria-current="page" data-i18n="nav-tools">Tools</a><a href="priority.html" data-i18n="nav-check">Check a date</a><a href="case.html" data-i18n="nav-case">Case status</a><a href="#i485">I-485</a><a href="method.html" data-i18n="nav-method">Data and method</a><a href="about.html" data-i18n="nav-about">About</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">English</button><button type="button" data-set-lang="zh-Hant">繁體中文</button></div>
   </header>
 
-  <p class="kicker">Employment-based tools</p>
-  <h1>Priority date</h1>
-  <p class="lede">Choose the category, priority date, and country here. The checker, the case page, the I-485 checklist, and the pending inventory open with this same choice.</p>
+  <p class="kicker" data-i18n="page-kicker">Employment-based tools</p>
+  <h1 data-i18n="page-title">Priority date</h1>
+  <p class="lede" data-i18n="page-lede">Choose the category, priority date, and country here. The checker, the case page, the I-485 checklist, and the pending inventory open with this same choice.</p>
 
   <form class="sheet" id="home-choice">
     <div class="sheet-pad">
-      <p class="lab" style="margin:0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
+      <p class="lab" data-i18n="lab-cat" style="margin:0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Category</p>
       <div class="pills" role="radiogroup" aria-label="Category">
         <label class="pill"><input type="radio" name="category" value="eb1"><span>EB-1</span></label>
         <label class="pill"><input type="radio" name="category" value="eb2"><span>EB-2</span></label>
         <label class="pill"><input type="radio" name="category" value="eb3"><span>EB-3</span></label>
-        <label class="pill"><input type="radio" name="category" value="ew"><span>Other Workers</span></label>
+        <label class="pill"><input type="radio" name="category" value="ew"><span data-i18n="pill-ew">Other Workers</span></label>
       </div>
       <div class="datebar">
-        <label for="pd">Priority date</label>
+        <label for="pd" data-i18n="lab-date">Priority date</label>
         <input id="pd" name="pd" type="date">
       </div>
-      <p class="lab" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
+      <p class="lab" data-i18n="lab-country" style="margin:16px 0 0;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6b7890">Country</p>
       <div class="pills" role="radiogroup" aria-label="Country of chargeability">
-        <label class="pill"><input type="radio" name="country" value="row"><span>Other countries</span></label>
-        <label class="pill"><input type="radio" name="country" value="china"><span>China-mainland</span></label>
-        <label class="pill"><input type="radio" name="country" value="india"><span>India</span></label>
-        <label class="pill"><input type="radio" name="country" value="mexico"><span>Mexico</span></label>
-        <label class="pill"><input type="radio" name="country" value="philippines"><span>Philippines</span></label>
+        <label class="pill"><input type="radio" name="country" value="row"><span data-i18n="pill-row">Other countries</span></label>
+        <label class="pill"><input type="radio" name="country" value="china"><span data-i18n="pill-china">China-mainland</span></label>
+        <label class="pill"><input type="radio" name="country" value="india"><span data-i18n="pill-india">India</span></label>
+        <label class="pill"><input type="radio" name="country" value="mexico"><span data-i18n="pill-mexico">Mexico</span></label>
+        <label class="pill"><input type="radio" name="country" value="philippines"><span data-i18n="pill-philippines">Philippines</span></label>
       </div>
       <p class="note" id="choice-line">Nothing is selected yet.</p>
     </div>
@@ -45,32 +46,53 @@
 
   <div class="home-cards" style="margin-top:18px">
     <article class="tool">
-      <h2>Check a date</h2>
-      <p>Table A, Table B, and the status for the category, date, and country you chose above.</p>
-      <div class="btns"><a id="check-link" href="priority.html">Open the checker</a></div>
+      <h2 data-i18n="card-check-h">Check a date</h2>
+      <p data-i18n="card-check-p">Table A, Table B, and the status for the category, date, and country you chose above.</p>
+      <div class="btns"><a id="check-link" href="priority.html" data-i18n="card-check-a">Open the checker</a></div>
     </article>
     <article class="tool">
-      <h2>Case status</h2>
-      <p>Paste a case from myUSCIS. This page keeps the priority date you chose above beside it.</p>
-      <div class="btns"><a id="case-link" href="case.html">Read a case</a></div>
+      <h2 data-i18n="card-case-h">Case status</h2>
+      <p data-i18n="card-case-p">Paste a case from myUSCIS. This page keeps the priority date you chose above beside it.</p>
+      <div class="btns"><a id="case-link" href="case.html" data-i18n="card-case-a">Read a case</a></div>
     </article>
     <article class="tool">
-      <h2>I-485 checklist</h2>
-      <p>A packing list for an employment-based adjustment filing. Checks stay in this browser.</p>
-      <div class="btns"><a id="i485-link" href="i485.html">Open the checklist</a></div>
+      <h2 data-i18n="card-file-h">I-485 checklist</h2>
+      <p data-i18n="card-file-p">A packing list for an employment-based adjustment filing. Checks stay in this browser.</p>
+      <div class="btns"><a id="i485-link" href="#i485" data-i18n="card-file-a">Open the checklist</a></div>
     </article>
     <article class="tool">
-      <h2>Pending inventory</h2>
-      <p>Pending I-485s for this category and country, with this priority date already filled in.</p>
+      <h2 data-i18n="card-inv-h">Pending inventory</h2>
+      <p data-i18n="card-inv-p">Pending I-485s for this category and country, with this priority date already filled in.</p>
       <div class="btns"><a id="inv-link" href="#home-choice">Choose a category</a></div>
     </article>
   </div>
 
+  <section id="i485">
+    <p class="kicker" data-i18n="file-kicker">Employment-based Form I-485</p>
+    <h2 class="file-title" data-i18n="file-title">Filing checklist</h2>
+    <p class="lede" data-i18n="file-lede">Pack the application from the current USCIS list. Checks stay in this browser. This is a packing list, not a decision that a case should be filed.</p>
+    <p class="note" id="using-choice"></p>
+    <article class="sheet">
+      <div class="sheet-hero">
+        <p class="kicker" id="check-count">0 of 22 checked</p>
+        <h2 data-i18n="hero-title">Do not mail this list</h2>
+        <p data-i18n="hero-body">USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.</p>
+      </div>
+      <div class="sheet-body">
+        <p class="note"><a href="https://www.uscis.gov/forms/filing-guidance/checklist-of-required-initial-evidence-for-form-i-485-for-informational-purposes-only" data-i18n="links">USCIS initial-evidence checklist</a> · <a href="https://www.uscis.gov/i-485">Form I-485</a> · <a href="https://www.uscis.gov/i-693">Form I-693</a></p>
+        <button class="refresh" id="clear-checks" type="button" data-i18n="clear">Clear checks</button>
+      </div>
+    </article>
+    <div id="checks" class="stack" style="margin-top:18px"></div>
+  </section>
+
   <footer>
-    <p>Public arithmetic. Not legal advice.</p>
-    <p><a href="method.html">Data and method</a> · <a href="about.html">About</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
+    <p data-i18n="foot-note">Public arithmetic. Not legal advice.</p>
+    <p><a href="method.html" data-i18n="foot-method">Data and method</a> · <a href="about.html" data-i18n="foot-about">About</a> · <a href="privacy.html" data-i18n="foot-privacy">Disclaimer and privacy</a></p>
   </footer>
 </main>
+<script src="assets/priority.js?v=15"></script>
+<script src="assets/i485.js?v=3"></script>
 <script>
 (function () {
   const form = document.getElementById("home-choice");
@@ -80,13 +102,13 @@
   const checkLink = document.getElementById("check-link");
   const caseLink = document.getElementById("case-link");
   const fileLink = document.getElementById("i485-link");
-  const names = { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" };
+  const names = {
+    en: { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "Other Workers" },
+    "zh-Hant": { eb1: "EB-1", eb2: "EB-2", eb3: "EB-3", ew: "其他勞工" }
+  };
   const places = {
-    row: "Other Countries and Regions",
-    china: "China-mainland born",
-    india: "India",
-    mexico: "Mexico",
-    philippines: "Philippines"
+    en: { row: "Other Countries and Regions", china: "China-mainland born", india: "India", mexico: "Mexico", philippines: "Philippines" },
+    "zh-Hant": { row: "其他國家與地區", china: "中國大陸出生", india: "印度", mexico: "墨西哥", philippines: "菲律賓" }
   };
   const paths = { eb1: "eb1/", eb2: "eb2/", eb3: "eb3/", ew: "ew/" };
   function picked(name) {
@@ -100,11 +122,11 @@
   }
   try {
     const saved = JSON.parse(localStorage.getItem("opendates-priority") || "null");
-    if (saved && names[saved.category]) {
+    if (saved && names.en[saved.category]) {
       const cat = form.querySelector('[name="category"][value="' + saved.category + '"]');
       if (cat) cat.checked = true;
     }
-    if (saved && places[saved.country]) {
+    if (saved && places.en[saved.country]) {
       const place = form.querySelector('[name="country"][value="' + saved.country + '"]');
       if (place) place.checked = true;
     }
@@ -121,26 +143,31 @@
     if (country) params.set("country", country);
     if (pd.value) params.set("pd", pd.value);
     const query = params.toString() ? "?" + params.toString() : "";
+    const pack = window.OpenDatesPack;
+    const speech = pack.lang();
     checkLink.href = "priority.html" + query;
     caseLink.href = "case.html" + query;
-    fileLink.href = "i485.html" + query;
+    fileLink.href = "#i485";
     if (paths[category]) {
       inv.href = paths[category] + query;
-      inv.textContent = "Open " + names[category] + " inventory";
+      inv.textContent = pack.text("card-inv-open").replace("{name}", names[speech][category]);
     } else {
       inv.href = "#home-choice";
-      inv.textContent = "Choose a category";
+      inv.textContent = pack.text("card-inv-empty");
     }
     const bits = [];
-    if (names[category]) bits.push(names[category]);
-    if (pd.value) bits.push(showDate(pd.value));
-    if (places[country]) bits.push(places[country]);
+    if (names[speech][category]) bits.push(names[speech][category]);
+    if (pd.value) bits.push(pack.showDate(pd.value));
+    if (places[speech][country]) bits.push(places[speech][country]);
     line.textContent = bits.length
-      ? bits.join(" · ") + ". The checker, case status, checklist, and inventory use this."
-      : "Nothing is selected yet.";
+      ? bits.join(" · ") + "。" + pack.text("choice-tail")
+      : pack.text("choice-empty");
+    if (speech === "en" && bits.length) line.textContent = bits.join(" · ") + ". " + pack.text("choice-tail");
+    pack.refreshChoice();
   }
   form.addEventListener("change", save);
   pd.addEventListener("input", save);
+  window.OpenDatesPack.onChange(save);
   save();
 })();
 </script>

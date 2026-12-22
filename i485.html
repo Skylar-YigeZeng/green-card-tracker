@@ -5,40 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I-485 checklist · Open Dates</title>
 <meta name="description" content="A local checklist for an employment-based Form I-485 packet, following the USCIS initial-evidence list.">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
 <main>
   <header class="site">
     <a class="brand" href="./">Open Dates</a>
-    <nav aria-label="Site"><a href="./">Tools</a><a href="priority.html">Check a date</a><a href="case.html">Case status</a><a href="i485.html" aria-current="page">I-485</a><a href="method.html">Data and method</a><a href="about.html">About</a></nav>
+    <nav aria-label="Site"><a href="./" data-i18n="nav-tools">Tools</a><a href="priority.html" data-i18n="nav-check">Check a date</a><a href="case.html" data-i18n="nav-case">Case status</a><a href="i485.html" aria-current="page">I-485</a><a href="method.html" data-i18n="nav-method">Data and method</a><a href="about.html" data-i18n="nav-about">About</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">English</button><button type="button" data-set-lang="zh-Hant">繁體中文</button></div>
   </header>
 
-  <p class="kicker">Employment-based Form I-485</p>
-  <h1>Filing checklist</h1>
-  <p class="lede">Pack the application from the current USCIS list. Checks stay in this browser. This is a packing list, not a decision that a case should be filed.</p>
+  <p class="kicker" data-i18n="file-kicker">Employment-based Form I-485</p>
+  <h1 data-i18n="file-title">Filing checklist</h1>
+  <p class="lede" data-i18n="file-lede">Pack the application from the current USCIS list. Checks stay in this browser. This is a packing list, not a decision that a case should be filed.</p>
   <p class="note" id="using-choice"></p>
 
   <article class="sheet">
     <div class="sheet-hero">
       <p class="kicker" id="check-count">0 checked</p>
-      <h2>Do not mail this list</h2>
-      <p>USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.</p>
+      <h2 data-i18n="hero-title">Do not mail this list</h2>
+      <p data-i18n="hero-body">USCIS says its checklist is only a preparation tool and does not replace the form instructions. Send copies unless the instructions ask for an original.</p>
     </div>
     <div class="sheet-body">
-      <p class="note"><a href="https://www.uscis.gov/forms/filing-guidance/checklist-of-required-initial-evidence-for-form-i-485-for-informational-purposes-only">USCIS initial-evidence checklist</a> · <a href="https://www.uscis.gov/i-485">Form I-485</a> · <a href="https://www.uscis.gov/i-693">Form I-693</a></p>
-      <button class="refresh" id="clear-checks" type="button">Clear checks</button>
+        <p class="note"><a href="https://www.uscis.gov/forms/filing-guidance/checklist-of-required-initial-evidence-for-form-i-485-for-informational-purposes-only" data-i18n="links">USCIS initial-evidence checklist</a> · <a href="https://www.uscis.gov/i-485">Form I-485</a> · <a href="https://www.uscis.gov/i-693">Form I-693</a></p>
+        <button class="refresh" id="clear-checks" type="button" data-i18n="clear">Clear checks</button>
     </div>
   </article>
 
   <div id="checks" class="stack" style="margin-top:18px"></div>
 
   <footer>
-    <p>Unofficial. Not affiliated with USCIS. Not legal advice.</p>
-    <p><a href="./">Tools</a> · <a href="priority.html">Check a date</a> · <a href="privacy.html">Disclaimer and privacy</a></p>
+    <p data-i18n="file-foot">Unofficial. Not affiliated with USCIS. Not legal advice.</p>
+    <p><a href="./" data-i18n="back-tools">Tools</a> · <a href="priority.html" data-i18n="back-check">Check a date</a> · <a href="privacy.html" data-i18n="back-privacy">Disclaimer and privacy</a></p>
   </footer>
 </main>
 <script src="assets/priority.js?v=15"></script>
-<script src="assets/i485.js?v=1"></script>
+<script src="assets/i485.js?v=3"></script>
 </body>
 </html>
