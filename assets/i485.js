@@ -37,17 +37,6 @@
         ]
       },
       {
-        title: "Derivative spouse or child",
-        note: "Each derivative files a separate I-485. Skip this group when there is no derivative.",
-        items: [
-          ["deriv-own", "The principal items above, except Supplement J and the self-petitioner statement", ""],
-          ["relationship", "Marriage certificate, or proof of the parent-child relationship", "If a marriage certificate is unavailable or does not exist, submit other evidence and proof of that fact, plus an English translation when needed."],
-          ["prior", "Evidence each previous marriage ended, if that applies", ""],
-          ["principal-category", "Proof of the principal applicant’s immigrant category", "Unless this I-485 is filed together with the principal’s I-485."],
-          ["principal-485", "Proof of the principal’s I-485, or a copy of the principal’s green card", "Only when this application is not filed together with the principal’s I-485."]
-        ]
-      },
-      {
         title: "Often filed in the same packet",
         note: "These are separate forms. The I-485 can be filed without them.",
         items: [
