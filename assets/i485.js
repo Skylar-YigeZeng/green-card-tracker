@@ -12,6 +12,21 @@
   };
   const GROUPS = [
       {
+        title: "Preparation",
+        note: "Planning estimates, not an official USCIS schedule.",
+        items: [
+          ["ds2019", "Confirm the DS-2019 and academic-training end dates, and ask the company about an H-1B backup", "Low. Check the dates today. A company reply is about 1 week."],
+          ["exam", "Schedule the I-693 medical exam", "Medium. Often 1–3 weeks."],
+          ["taiwan-birth", "Taiwan birth certificate and an English household-registration transcript", "Medium-high. Often 1–3 weeks. A document that is not in English needs a full English translation and a translator’s certification."],
+          ["lawyer", "Book one meeting with an immigration lawyer", "Low. Often 1–2 weeks."],
+          ["niw", "Discretion statement and NIW statement", "High. Often 2–4 days."],
+          ["job-letter", "Employment verification letter", "Low. Often 3–7 days."],
+          ["scan", "Collect and scan the files", "Low. Half a day to 1 day."],
+          ["three-forms", "Fill three forms: I-485, I-765, and I-131", "Medium. Often 1–2 days. The I-485 requirements and instructions are at the top of this list."],
+          ["photos-account", "Take the photos and open a USCIS online account", "Low. About 1 hour."]
+        ]
+      },
+      {
         title: "The form",
         items: [
           ["edition", "Current Form I-485, signed", "Use the edition on uscis.gov/i-485. A signature is required. USCIS says not to send this checklist with the form."],
@@ -91,6 +106,9 @@
   }
 
   const LINKS = {
+    exam: [formLink("I-693", "i-693")],
+    "three-forms": [formLink("I-765", "i-765"), formLink("I-131", "i-131")],
+    "photos-account": [["USCIS account", "https://my.uscis.gov/account", ""]],
     j: [formLink("Supplement J", "i-485supj")],
     medical: [formLink("I-693", "i-693")],
     i864: [formLink("I-864", "i-864"), formLink("I-864EZ", "i-864ez")],
@@ -112,15 +130,17 @@
       req.href = form[1];
       req.target = "_blank";
       req.rel = "noopener";
-      req.textContent = "Requirements";
-      const instr = document.createElement("a");
-      instr.href = form[2];
-      instr.target = "_blank";
-      instr.rel = "noopener";
-      instr.textContent = "Instructions";
+      req.textContent = form[2] ? "Requirements" : "Open";
       bit.appendChild(name);
       bit.appendChild(req);
-      bit.appendChild(instr);
+      if (form[2]) {
+        const instr = document.createElement("a");
+        instr.href = form[2];
+        instr.target = "_blank";
+        instr.rel = "noopener";
+        instr.textContent = "Instructions";
+        bit.appendChild(instr);
+      }
       row.appendChild(bit);
     });
     li.appendChild(row);
