@@ -12,23 +12,9 @@
   };
   const GROUPS = [
       {
-        title: "Preparation",
-        note: "These are the steps to get ready. The times are estimates.",
-        items: [
-          ["prep-status", "Confirm the DS-2019 and AT end dates, and ask the company about an H-1B backup", "Check this today. A company reply can take about a week."],
-          ["prep-medical", "Medical exam, Form I-693", "About 1 to 3 weeks."],
-          ["prep-birth", "Taiwan birth certificate and an English household-registration transcript", "About 1 to 3 weeks."],
-          ["prep-lawyer", "Meet an immigration lawyer once", "About 1 to 2 weeks to get the appointment."],
-          ["prep-niw", "Discretion statement and NIW statement", "About 2 to 4 days."],
-          ["prep-job", "Employment verification letter", "About 3 to 7 days."],
-          ["prep-scan", "Collect the files and scan them", "About half a day to 1 day."],
-          ["prep-forms", "Fill out the three forms: I-485, I-765, and I-131", "About 1 to 2 days."],
-          ["prep-account", "Take the photos and open a USCIS online account", "About 1 hour."]
-        ]
-      },
-      {
         title: "The form",
         items: [
+          ["account", "Open a USCIS online account", "About 1 hour."],
           ["edition", "Current Form I-485, signed", "Use the edition on uscis.gov/i-485. A signature is required. USCIS says not to send this checklist with the form."],
           ["fee", "Filing fee for this form edition", "Read the fee on the form page. A fee from an older copy of the instructions can be rejected."],
           ["address", "Filing address or online path for this category", "Take the lockbox or online instructions from the current form page, for an employment-based filing."]
@@ -40,11 +26,15 @@
         items: [
           ["photos", "Two passport-style photographs", "Follow the photo instructions on the form."],
           ["id", "Copy of a government-issued photo identity document", ""],
-          ["birth", "Copy of the birth certificate", "If it is unavailable or does not exist, use other evidence of birth and proof of that fact. Add a full English translation and a translator’s certification when the document is not in English."],
+          ["birth", "Copy of the birth certificate", "A Taiwan record also needs an English household-registration transcript. If the certificate is unavailable or does not exist, use other evidence of birth and proof of that fact. Add a full English translation and a translator’s certification when the document is not in English. About 1 to 3 weeks."],
           ["entry", "Proof of inspection and admission, or inspection and parole", "Unless the filing is under INA 245(i). Examples are in the form instructions."],
           ["status", "Evidence of continuous lawful status since arrival, or of a 245(k) exemption", "Employment-based applicants submit one or the other. The form instructions describe what counts."],
+          ["ds2019", "Confirm the DS-2019 and AT end dates, and ask the company about an H-1B backup", "Check this today. A company reply can take about a week."],
           ["j", "Supplement J, if a job offer is required", "Confirmation of a valid job offer, or a request for portability under INA 204(j)."],
           ["intent", "Signed statement of intent to work in the occupational field, if a self-petitioner", "Only for a self-petitioner."],
+          ["niw", "Discretion statement and NIW statement", "About 2 to 4 days."],
+          ["job", "Employment verification letter", "About 3 to 7 days."],
+          ["scan", "Collect the files and scan them", "About half a day to 1 day."],
           ["medical", "Form I-693 medical examination, or a partial I-693 if that is what applies", "USCIS says a required I-693 must be submitted with Form I-485, or the application may be rejected."],
           ["i864", "Form I-864 or I-864EZ, if required", "Many employment-based applicants do not file an affidavit of support. Use it only when the instructions require it."],
           ["police", "Certified police and court records, if there were charges, arrests, or convictions", "All of them, regardless of the final disposition."],
@@ -106,8 +96,7 @@
   }
 
   const LINKS = {
-    "prep-medical": [formLink("I-693", "i-693")],
-    "prep-account": [["USCIS account", "https://my.uscis.gov/account"]],
+    account: [["USCIS account", "https://my.uscis.gov/account"]],
     j: [formLink("Supplement J", "i-485supj")],
     medical: [formLink("I-693", "i-693")],
     i864: [formLink("I-864", "i-864"), formLink("I-864EZ", "i-864ez")],
