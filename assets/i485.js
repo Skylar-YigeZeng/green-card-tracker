@@ -13,17 +13,17 @@
   const GROUPS = [
       {
         title: "Preparation",
-        note: "Planning estimates, not an official USCIS schedule.",
+        note: "These are the steps to get ready. The times are estimates.",
         items: [
-          ["ds2019", "Confirm the DS-2019 and academic-training end dates, and ask the company about an H-1B backup", "Low. Check the dates today. A company reply is about 1 week."],
-          ["exam", "Schedule the I-693 medical exam", "Medium. Often 1–3 weeks."],
-          ["taiwan-birth", "Taiwan birth certificate and an English household-registration transcript", "Medium-high. Often 1–3 weeks. A document that is not in English needs a full English translation and a translator’s certification."],
-          ["lawyer", "Book one meeting with an immigration lawyer", "Low. Often 1–2 weeks."],
-          ["niw", "Discretion statement and NIW statement", "High. Often 2–4 days."],
-          ["job-letter", "Employment verification letter", "Low. Often 3–7 days."],
-          ["scan", "Collect and scan the files", "Low. Half a day to 1 day."],
-          ["three-forms", "Fill three forms: I-485, I-765, and I-131", "Medium. Often 1–2 days. The I-485 requirements and instructions are at the top of this list."],
-          ["photos-account", "Take the photos and open a USCIS online account", "Low. About 1 hour."]
+          ["prep-status", "Confirm the DS-2019 and AT end dates, and ask the company about an H-1B backup", "Check this today. A company reply can take about a week."],
+          ["prep-medical", "Medical exam, Form I-693", "About 1 to 3 weeks."],
+          ["prep-birth", "Taiwan birth certificate and an English household-registration transcript", "About 1 to 3 weeks."],
+          ["prep-lawyer", "Meet an immigration lawyer once", "About 1 to 2 weeks to get the appointment."],
+          ["prep-niw", "Discretion statement and NIW statement", "About 2 to 4 days."],
+          ["prep-job", "Employment verification letter", "About 3 to 7 days."],
+          ["prep-scan", "Collect the files and scan them", "About half a day to 1 day."],
+          ["prep-forms", "Fill out the three forms: I-485, I-765, and I-131", "About 1 to 2 days."],
+          ["prep-account", "Take the photos and open a USCIS online account", "About 1 hour."]
         ]
       },
       {
@@ -106,9 +106,8 @@
   }
 
   const LINKS = {
-    exam: [formLink("I-693", "i-693")],
-    "three-forms": [formLink("I-765", "i-765"), formLink("I-131", "i-131")],
-    "photos-account": [["USCIS account", "https://my.uscis.gov/account", ""]],
+    "prep-medical": [formLink("I-693", "i-693")],
+    "prep-account": [["USCIS account", "https://my.uscis.gov/account"]],
     j: [formLink("Supplement J", "i-485supj")],
     medical: [formLink("I-693", "i-693")],
     i864: [formLink("I-864", "i-864"), formLink("I-864EZ", "i-864ez")],
@@ -126,19 +125,26 @@
       const bit = document.createElement("span");
       const name = document.createElement("b");
       name.textContent = form[0];
-      const req = document.createElement("a");
-      req.href = form[1];
-      req.target = "_blank";
-      req.rel = "noopener";
-      req.textContent = form[2] ? "Requirements" : "Open";
       bit.appendChild(name);
-      bit.appendChild(req);
-      if (form[2]) {
+      if (form.length === 2) {
+        const open = document.createElement("a");
+        open.href = form[1];
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = "Open";
+        bit.appendChild(open);
+      } else {
+        const req = document.createElement("a");
+        req.href = form[1];
+        req.target = "_blank";
+        req.rel = "noopener";
+        req.textContent = "Requirements";
         const instr = document.createElement("a");
         instr.href = form[2];
         instr.target = "_blank";
         instr.rel = "noopener";
         instr.textContent = "Instructions";
+        bit.appendChild(req);
         bit.appendChild(instr);
       }
       row.appendChild(bit);
