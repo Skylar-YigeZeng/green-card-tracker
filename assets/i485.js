@@ -26,7 +26,7 @@
         items: [
           ["photos", "Two passport-style photographs", "Follow the photo instructions on the form."],
           ["id", "Copy of a government-issued photo identity document", ""],
-          ["birth", "Copy of the birth certificate", "A Taiwan record also needs an English household-registration transcript. If the certificate is unavailable or does not exist, use other evidence of birth and proof of that fact. Add a full English translation and a translator’s certification when the document is not in English. About 1 to 3 weeks."],
+          ["birth", "Copy of the birth certificate", "If it is unavailable or does not exist, use other evidence of birth and proof of that fact. Add a full English translation and a translator’s certification when the document is not in English."],
           ["entry", "Proof of inspection and admission, or inspection and parole", "Unless the filing is under INA 245(i). Examples are in the form instructions."],
           ["status", "Evidence of continuous lawful status since arrival, or of a 245(k) exemption", "Employment-based applicants submit one or the other. The form instructions describe what counts."],
           ["ds2019", "Confirm the DS-2019 and AT end dates, and ask the company about an H-1B backup", "Check this today. A company reply can take about a week."],
